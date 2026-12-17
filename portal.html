@@ -50,6 +50,7 @@
       <h1>Мүмкіндіктер — бір жерде</h1>
       <p class="lead">Олимпиадалар, байқаулар, ғылыми жобалар және мұғалімдер байқаулары. Тіркел, дайындал, нәтижеңді көр.</p>
       <div class="stat-row" id="stats"></div>
+      <div id="notices"></div>
       <div class="tabs" role="tablist" aria-label="Портал бөлімдері">
         <button role="tab" aria-selected="true" aria-controls="tab-cal" id="t-cal">Күнтізбе</button>
         <button role="tab" aria-selected="false" aria-controls="tab-res" id="t-res">Нәтижелер</button>
@@ -85,7 +86,7 @@
         <select class="input" id="res-ev" style="max-width:560px"></select>
       </div>
       <div class="table-wrap"><table class="t" id="res-table"></table></div>
-      <p class="muted" style="margin-top:12px;font-size:.88rem">Орын шегі: 85+ балл — I орын, 75+ — II орын, 65+ — III орын. Нәтиже әкімші балл енгізген сәтте жарияланады.</p>
+      <p class="muted" style="margin-top:12px;font-size:.88rem">Нәтижелер ресми хаттамалар негізінде жарияланады. Оқушылардың аты-жөні қысқартылып көрсетіледі.</p>
     </section>
 
     <!-- ЖЕТІСТІКТЕР ЗАЛЫ -->
@@ -104,7 +105,7 @@
         </div>
         <div class="card">
           <h3>Жетекші мұғалімдер</h3>
-          <p class="muted">Пәндік дайындық топтарын басқаратын мұғалімдер және олардың оқушыларының жүлделері (демо).</p>
+          <p class="muted">Оқушылары жүлдегер атанған жетекші мұғалімдер.</p>
           <div class="table-wrap"><table class="t" id="mentors"></table></div>
         </div>
       </div>
@@ -117,7 +118,7 @@
         <p class="muted">Сертификаттағы QR кодты сканерлеңіз немесе кодты енгізіңіз.</p>
         <form id="ver-form" class="toolbar" style="margin:0">
           <label class="vh" for="ver-code">Сертификат коды</label>
-          <input class="input" id="ver-code" placeholder="Мысалы: SH-E1-S3-1234" style="flex:1;min-width:240px;text-transform:uppercase">
+          <input class="input" id="ver-code" placeholder="Мысалы: SH-1A2B3C4D" style="flex:1;min-width:240px;text-transform:uppercase">
           <button class="btn btn-dark" type="submit">Тексеру</button>
         </form>
         <div id="ver-out" style="margin-top:var(--s-6)" aria-live="polite"></div>
@@ -132,11 +133,11 @@
     <div class="dlg-body">
       <div class="form-grid">
         <div class="field full"><label for="r-ev">Іс-шара</label><select class="input" id="r-ev" required></select></div>
-        <div class="field"><label for="r-name">Оқушының аты-жөні</label><input class="input" id="r-name" required autocomplete="off"></div>
-        <div class="field"><label for="r-cls">Сынып</label><input class="input" id="r-cls" required placeholder="9А"></div>
+        <div class="field"><label for="r-name">Оқушының аты-жөні</label><input class="input" id="r-name" required minlength="3" maxlength="120" autocomplete="off" placeholder="Тегі Аты"></div>
+        <div class="field"><label for="r-cls">Сынып</label><input class="input" id="r-cls" required maxlength="10" placeholder="9А"></div>
         <div class="field full"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" required style="margin-top:5px"> Ата-ананың дербес деректерді өңдеуге келісімі бар екенін растаймын.</label></div>
       </div>
-      <p class="muted" style="font-size:.85rem;margin:16px 0 0">Демо нұсқа: деректер тек осы браузерде сақталады.</p>
+      <p class="muted" style="font-size:.85rem;margin:16px 0 0">Өтінімді ғылыми істер жөніндегі орынбасар қарап, бекітеді.</p>
     </div>
     <div class="dlg-foot"><button class="btn btn-line" value="cancel" formnovalidate>Болдырмау</button><button class="btn btn-primary" value="ok">Тіркелу</button></div>
   </form>
@@ -145,12 +146,14 @@
 <footer class="foot">
   <div class="container">
     <span>© 2026 «Шамшырақ» · №175 «Жаңа ғасыр» гимназиясы</span>
-    <span class="demo-note">Демо нұсқа: оқушылар мен сандар ойдан алынған үлгі</span>
+    <span>Алматы қ., Әуезов ауданы</span>
   </div>
 </footer>
 
 <script src="assets/vendor/qrcode.js"></script>
-<script src="assets/js/store.js"></script>
+<script src="assets/vendor/supabase.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/util.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/portal.js"></script>
 </body>

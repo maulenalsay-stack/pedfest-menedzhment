@@ -1,19 +1,12 @@
-// Портал: күнтізбе, тіркелу, нәтижелер, жетістіктер, сертификатты тексеру
-(function () {
-  let D = SH.load();
+// Ашық портал: күнтізбе, тіркелу, нәтижелер, жетістіктер залы, мұғалімдерге, сертификатты тексеру
+(async function () {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const esc = SH.esc;
-  const stu = id => D.students.find(s => s.id === id);
-  const tea = id => D.teachers.find(t => t.id === id);
-  const medal = p => p ? `<span class="medal m${p}" aria-label="${p}-орын">${['I', 'II', 'III'][p - 1]}</span>` : '<span class="muted">—</span>';
+  const esc = SH.esc, sb = SH.db();
+  const main = $('#main .container:last-of-type') || $('#main');
+  if (!sb) { SH.notConfigured(main); return; }
 
-  // Статистика
-  function stats() {
-    const open = D.events.filter(e => e.status === 'reg').length;
-    const part = new Set(D.regs.map(r => r.studentId)).size;
-    const win = D.regs.filter(r => r.place).length;
-    $('#stats').innerHTML = `<div><b>${D.events.length}</b><span>іс-шара осы жылы</span></div><div><b>${open}</b><span>тіркелу ашық</span></div><div><b>${part}</b><span>қатысушы оқушы</span></div><div><b>${win}</b><span>жүлдегер</span></div>`;
-  }
+  let EV = [], ST = {}, TEACH = [];
+  const medal = (p, a) => p ? `<span class="medal m${p}" aria-label="${p}-орын">${SH.roman(p)}</span>` : a ? `<span class="pill l4">${esc(a)}</span>` : '<span class="muted">—</span>';
 
   // Табтар
   const tabs = $$('[role="tab"]');
@@ -29,96 +22,115 @@
     });
   });
 
+  async function load() {
+    const [ev, st, te, no] = await Promise.all([
+      sb.from('events').select('id,title,type,level,subject,grades,event_date,status,description,mentor:teachers(full_name)').order('event_date', { ascending: false }),
+      sb.rpc('public_stats'),
+      sb.rpc('public_mentors'),
+      sb.from('notices').select('audience,body,created_at').order('created_at', { ascending: false }).limit(3)
+    ]);
+    if (ev.error) throw ev.error;
+    EV = ev.data; ST = st.data || {}; TEACH = te.data || [];
+    $('#notices').innerHTML = (no.data || []).map(n => `<div class="notice"><span class="pill">${esc(n.audience)}</span> ${esc(n.body)}</div>`).join('');
+  }
+
+  function stats() {
+    $('#stats').innerHTML = `<div><b>${ST.events ?? 0}</b><span>іс-шара</span></div><div><b>${ST.open ?? 0}</b><span>тіркелу ашық</span></div><div><b>${ST.participants ?? 0}</b><span>қатысушы</span></div><div><b>${ST.winners ?? 0}</b><span>жүлдегер</span></div>`;
+  }
+
   // Күнтізбе
   let fType = '';
   SH.LEVELS.forEach(l => $('#f-level').insertAdjacentHTML('beforeend', `<option>${l}</option>`));
-  $$('#f-type button').forEach(b => b.addEventListener('click', () => {
-    $$('#f-type button').forEach(x => x.setAttribute('aria-pressed', x === b)); fType = b.dataset.v; cal();
-  }));
+  $$('#f-type button').forEach(b => b.addEventListener('click', () => { $$('#f-type button').forEach(x => x.setAttribute('aria-pressed', x === b)); fType = b.dataset.v; cal(); }));
   $('#f-level').addEventListener('change', cal); $('#f-q').addEventListener('input', cal);
+  const count = id => (ST.counts || {})[id] || 0;
   function evRow(e) {
-    const d = SH.fmtDate(e.date), n = D.regs.filter(r => r.eventId === e.id).length;
+    const d = SH.fmtDate(e.event_date), n = count(e.id);
     const act = e.status === 'reg' ? `<button class="btn btn-primary btn-s" data-reg="${e.id}">Тіркелу</button>`
-      : e.status === 'done' ? `<button class="btn btn-line btn-s" data-res="${e.id}">Нәтиже</button>` : `<span class="pill run">${SH.STATUS.run}</span>`;
+      : e.status === 'done' ? (n ? `<button class="btn btn-line btn-s" data-res="${e.id}">Нәтиже</button>` : '') : '';
     return `<article class="ev"><div class="ev-date"><b>${d.d}</b><span>${d.m} ${d.y}</span></div>
-      <div><h3>${esc(e.title)}</h3><div class="meta"><span class="pill ${SH.levelClass(e.level)}">${e.level}</span><span class="pill">${SH.TYPES[e.type]}</span>
-      <span>${e.type === 'teacher' ? 'Мұғалімдер' : esc(e.grades) + ' сынып'}</span>${e.mentor ? `<span>· Жетекші: ${esc(tea(e.mentor).name)}</span>` : ''}<span>· ${n} қатысушы</span>
-      <span class="pill ${e.status}">${SH.STATUS[e.status]}</span></div></div><div class="act">${act}</div></article>`;
+      <div><h3>${esc(e.title)}</h3><div class="meta"><span class="pill ${SH.levelClass(e.level)}">${esc(e.level)}</span><span class="pill">${SH.TYPES[e.type] || ''}</span>
+      ${e.grades ? `<span>${esc(e.grades)}${/[а-яәіңғүұқөһ]/i.test(e.grades) ? '' : ' сынып'}</span>` : ''}${e.mentor ? `<span>· Жетекші: ${esc(e.mentor.full_name)}</span>` : ''}${n ? `<span>· ${n} қатысушы</span>` : ''}
+      <span class="pill ${e.status}">${SH.STATUS[e.status]}</span></div>${e.description ? `<p class="muted" style="margin:8px 0 0;font-size:.9rem">${esc(e.description)}</p>` : ''}</div><div class="act">${act}</div></article>`;
   }
   function cal() {
     const lv = $('#f-level').value, q = $('#f-q').value.trim().toLowerCase();
-    const list = D.events.filter(e => e.type !== 'teacher' && (!fType || e.type === fType) && (!lv || e.level === lv) && (!q || (e.title + ' ' + (e.subject || '')).toLowerCase().includes(q)))
-      .sort((a, b) => (a.status === 'done') - (b.status === 'done') || a.date.localeCompare(b.date));
-    $('#cal-list').innerHTML = list.length ? list.map(evRow).join('') : '<div class="empty">Сүзгі бойынша іс-шара табылмады.</div>';
+    const list = EV.filter(e => e.type !== 'teacher' && (!fType || e.type === fType) && (!lv || e.level === lv) && (!q || (e.title + ' ' + (e.subject || '')).toLowerCase().includes(q)))
+      .sort((a, b) => (a.status === 'done') - (b.status === 'done') || (a.status === 'done' ? b.event_date.localeCompare(a.event_date) : a.event_date.localeCompare(b.event_date)));
+    $('#cal-list').innerHTML = list.length ? list.map(evRow).join('') : '<div class="empty">Әзірге іс-шара жоқ.</div>';
   }
   document.addEventListener('click', e => {
-    const r = e.target.closest('[data-reg]'); if (r) { openReg(r.dataset.reg); }
+    const r = e.target.closest('[data-reg]'); if (r) openReg(r.dataset.reg);
     const o = e.target.closest('[data-open-reg]'); if (o) { e.preventDefault(); openReg(); }
     const s = e.target.closest('[data-res]'); if (s) { show('tab-res'); $('#res-ev').value = s.dataset.res; results(); window.scrollTo({ top: $('#tab-res').offsetTop - 90, behavior: 'smooth' }); }
   });
 
   // Тіркелу
   function openReg(id) {
-    $('#r-ev').innerHTML = D.events.filter(e => e.status === 'reg').map(e => `<option value="${e.id}">${esc(e.title)}</option>`).join('');
+    const open = EV.filter(e => e.status === 'reg');
+    if (!open.length) { SH.toast('Қазір тіркелуі ашық іс-шара жоқ.'); return; }
+    $('#reg-form').reset();
+    $('#r-ev').innerHTML = open.map(e => `<option value="${e.id}">${esc(e.title)} · ${SH.fmtDate(e.event_date).full}</option>`).join('');
     if (id) $('#r-ev').value = id;
-    $('#reg-form').reset(); if (id) $('#r-ev').value = id;
     $('#reg-dlg').showModal();
   }
-  $('#reg-dlg').addEventListener('close', () => {
+  $('#reg-dlg').addEventListener('close', async () => {
     if ($('#reg-dlg').returnValue !== 'ok') return;
-    const name = $('#r-name').value.trim(), cls = $('#r-cls').value.trim().toUpperCase();
-    let s = D.students.find(x => x.name.toLowerCase() === name.toLowerCase());
-    if (!s) { s = { id: 's' + (D.students.length + 1) + 'n', name, grade: parseInt(cls) || null, cls }; D.students.push(s); }
-    D.regs.push({ id: 'r' + Date.now(), eventId: $('#r-ev').value, studentId: s.id, score: null });
-    SH.save(D); cal(); stats();
-    SH.toast(`${name} тіркелді. Жетекші мұғалімге хабарлама жіберілді.`);
+    const row = { event_id: $('#r-ev').value, full_name: $('#r-name').value.trim().replace(/\s+/g, ' '), class_name: $('#r-cls').value.trim().toUpperCase().replace(/\s+/g, ''), consent: true };
+    const { error } = await sb.from('registrations').insert(row);
+    if (error) return SH.toast('Тіркелу сәтсіз: ' + SH.errText(error), true);
+    SH.toast(`${row.full_name}, өтініміңіз қабылданды. Бекітілгеннен кейін тізімде көрінесіз.`);
   });
 
   // Нәтижелер
-  const doneEv = () => D.events.filter(e => e.status === 'done');
-  function fillRes() { $('#res-ev').innerHTML = doneEv().map(e => `<option value="${e.id}">${esc(e.title)}</option>`).join(''); }
-  function results() {
-    const id = $('#res-ev').value, list = SH.rank(D, id);
-    $('#res-table').innerHTML = `<caption class="vh">Нәтижелер кестесі</caption><thead><tr><th>#</th><th>Оқушы</th><th>Сынып</th><th>Балл</th><th>Орын</th></tr></thead><tbody>` +
-      (list.length ? list.map(r => `<tr><td>${r.pos}</td><td><b>${esc(stu(r.studentId).name)}</b></td><td>${esc(stu(r.studentId).cls)}</td><td>${r.score}</td><td>${medal(r.place)}</td></tr>`).join('') : '<tr><td colspan="5"><div class="empty">Нәтиже әлі енгізілмеген.</div></td></tr>') + '</tbody>';
+  function fillRes() {
+    const done = EV.filter(e => count(e.id) > 0);
+    $('#res-ev').innerHTML = done.length ? done.map(e => `<option value="${e.id}">${esc(e.title)} · ${SH.fmtDate(e.event_date).full}</option>`).join('') : '<option value="">Нәтиже әлі жоқ</option>';
+  }
+  async function results() {
+    const id = $('#res-ev').value;
+    if (!id) { $('#res-table').innerHTML = '<tbody><tr><td><div class="empty">Нәтиже әлі жарияланбаған.</div></td></tr></tbody>'; return; }
+    $('#res-table').innerHTML = '<tbody><tr><td class="muted">Жүктелуде…</td></tr></tbody>';
+    const { data, error } = await sb.rpc('public_results', { p_event: id });
+    if (error) return SH.toast(SH.errText(error), true);
+    const hasScore = data.some(r => r.score != null);
+    $('#res-table').innerHTML = `<caption class="vh">Нәтижелер кестесі</caption><thead><tr><th>#</th><th>Қатысушы</th><th>Сынып</th>${hasScore ? '<th>Балл</th>' : ''}<th>Нәтиже</th></tr></thead><tbody>` +
+      (data.length ? data.map(r => `<tr><td>${r.pos}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.class_name || '')}</td>${hasScore ? `<td>${r.score ?? '—'}</td>` : ''}<td>${medal(r.place, r.award)}</td></tr>`).join('') : '<tr><td colspan="5"><div class="empty">Нәтиже әлі енгізілмеген.</div></td></tr>') + '</tbody>';
   }
   $('#res-ev').addEventListener('change', results);
 
   // Жетістіктер залы
-  function hall() {
-    const wins = D.regs.filter(r => r.place === 1).map(r => ({ r, s: stu(r.studentId), e: D.events.find(e => e.id === r.eventId) })).slice(0, 9);
-    $('#hall').innerHTML = wins.map(({ r, s, e }) => `<article class="card win-card"><span class="medal m1" style="width:52px;height:52px;font-size:1.1rem">I</span>
-      <div><h3 style="margin:0 0 4px;font-size:1.05rem">${esc(s.name)}</h3><div class="muted" style="font-size:.88rem">${esc(s.cls)} сынып · ${esc(e.subject || '')}</div><div style="font-size:.85rem;margin-top:6px"><span class="pill ${SH.levelClass(e.level)}">${e.level}</span> ${r.score} балл</div></div></article>`).join('') || '<div class="empty">Әзірге жеңімпаз жоқ.</div>';
-    const mx = Math.max(...D.history.map(h => h.school));
-    $('#hist').innerHTML = D.history.map(h => `<div class="bar" style="grid-template-columns:110px 1fr 44px"><span>${h.year}</span><div class="track"><div class="fill" style="width:${h.school / mx * 100}%"></div></div><b>${h.school}</b></div>`).join('') +
-      '<p class="muted" style="font-size:.82rem;margin:8px 0 0">Барлық деңгейдегі жүлделер саны (демо үлгі).</p>';
+  async function hall() {
+    const { data } = await sb.rpc('public_hall', { p_limit: 12 });
+    $('#hall').innerHTML = (data || []).map(r => `<article class="card win-card"><span class="medal m1" style="width:52px;height:52px;font-size:1.1rem;flex:none">${r.place ? 'I' : '★'}</span>
+      <div><h3 style="margin:0 0 4px;font-size:1.05rem">${esc(r.name)}</h3><div class="muted" style="font-size:.88rem">${esc(r.class_name || '')}${r.subject ? ' · ' + esc(r.subject) : ''}</div>
+      <div style="font-size:.85rem;margin-top:6px"><span class="pill ${SH.levelClass(r.level)}">${esc(r.level)}</span> ${esc(SH.fmtDate(r.event_date).full)}</div><div class="muted" style="font-size:.82rem;margin-top:4px">${esc(r.title)}</div></div></article>`).join('') || '<div class="empty">Жеңімпаздар хаттамалар енгізілгеннен кейін осында шығады.</div>';
+    const ys = ST.by_year || [], mx = Math.max(1, ...ys.map(y => y.winners));
+    $('#hist').innerHTML = ys.length ? ys.map(y => `<div class="bar" style="grid-template-columns:110px 1fr 44px"><span>${esc(y.year)}</span><div class="track"><div class="fill" style="width:${y.winners / mx * 100}%"></div></div><b>${y.winners}</b></div>`).join('') +
+      '<p class="muted" style="font-size:.82rem;margin:8px 0 0">Оқу жылы бойынша барлық деңгейдегі жүлделер саны.</p>' : '<div class="empty">Дерек жоқ.</div>';
   }
 
   // Мұғалімдерге
   function teach() {
-    $('#teach-list').innerHTML = D.events.filter(e => e.type === 'teacher').map(evRow).join('') +
-      `<article class="card" style="margin-top:12px"><h3>Әдістемелік апталықтар</h3><p class="muted">Пән бірлестіктерінің ашық сабақтары мен шеберлік сыныптары осы бөлімде жарияланады.</p></article>`;
-    const rows = D.teachers.map(t => {
-      const evs = D.events.filter(e => e.mentor === t.id).map(e => e.id);
-      return { t, n: D.regs.filter(r => evs.includes(r.eventId) && r.place).length };
-    }).sort((a, b) => b.n - a.n);
-    $('#mentors').innerHTML = '<thead><tr><th>Мұғалім</th><th>Пән</th><th>Жүлде</th></tr></thead><tbody>' + rows.map(x => `<tr><td>${esc(x.t.name)}</td><td>${esc(x.t.subject)}</td><td><b>${x.n}</b></td></tr>`).join('') + '</tbody>';
+    const t = EV.filter(e => e.type === 'teacher');
+    $('#teach-list').innerHTML = (t.length ? t.map(evRow).join('') : '<div class="empty">Мұғалімдер байқауы жарияланғанда осында шығады.</div>');
+    $('#mentors').innerHTML = '<thead><tr><th>Мұғалім</th><th>Пән</th><th>Жүлде</th></tr></thead><tbody>' + (TEACH.length ? TEACH.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.subject || '')}</td><td><b>${x.wins}</b></td></tr>`).join('') : '<tr><td colspan="3" class="muted">Дерек жоқ</td></tr>') + '</tbody>';
   }
 
   // Сертификатты тексеру
-  function verify(code) {
+  async function verify(code) {
     code = code.trim().toUpperCase(); if (!code) return;
-    const r = D.regs.find(x => x.code === code && x.place);
-    $('#ver-out').innerHTML = r ? (() => { const s = stu(r.studentId), e = D.events.find(x => x.id === r.eventId);
-      return `<div class="card verify-ok"><span class="pill reg">Түпнұсқа</span><h3 style="margin-top:12px">${esc(s.name)}</h3><p style="margin:0">${esc(e.title)} · ${['I', 'II', 'III'][r.place - 1]} орын · ${r.score} балл · ${SH.fmtDate(e.date).full}</p></div>`; })()
-      : `<div class="card verify-bad"><span class="pill" style="background:#ffe4e6;color:#9f1239">Табылмады</span><p style="margin:12px 0 0">«${esc(code)}» коды бойынша сертификат тіркелмеген.</p></div>`;
+    const { data, error } = await sb.rpc('verify_certificate', { p_code: code });
+    const r = data && data[0];
+    $('#ver-out').innerHTML = error ? `<div class="card verify-bad">${esc(SH.errText(error))}</div>` : r
+      ? `<div class="card verify-ok"><span class="pill reg">Түпнұсқа</span><h3 style="margin-top:12px">${esc(r.name)}</h3><p style="margin:0">${esc(r.title)} · ${esc(SH.placeLabel(r.place, r.award))}${r.score != null ? ' · ' + r.score + ' балл' : ''} · ${SH.fmtDate(r.event_date).full}</p></div>`
+      : `<div class="card verify-bad"><span class="pill" style="background:#ffe4e6;color:#9f1239">Табылмады</span><p style="margin:12px 0 0">«${esc(code)}» коды бойынша марапат тіркелмеген.</p></div>`;
   }
   $('#ver-form').addEventListener('submit', e => { e.preventDefault(); verify($('#ver-code').value); });
 
-  function all() { D = SH.load(); stats(); cal(); fillRes(); results(); hall(); teach(); }
-  all();
+  try { await load(); } catch (e) { SH.toast('Деректер жүктелмеді: ' + SH.errText(e), true); }
+  stats(); cal(); fillRes(); results(); hall(); teach();
   const m = location.hash.match(/verify=([\w-]+)/);
   if (m) { show('tab-ver'); $('#ver-code').value = m[1]; verify(m[1]); }
   else if (location.hash === '#results') show('tab-res');
-  window.addEventListener('storage', all);
 })();

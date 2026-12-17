@@ -126,9 +126,9 @@
     <div class="frame reveal" aria-label="Басқару панелінің көрінісі">
       <div class="frame-bar"><i></i><i></i><i></i></div>
       <div class="frame-body" style="padding:22px;color:var(--ink)">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><b style="font-family:var(--font-head)">Басқару орталығы</b><span class="pill run">Демо</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><b style="font-family:var(--font-head)">Басқару орталығы</b><span class="pill reg">Нақты дерек</span></div>
         <div class="grid g3" style="gap:10px">
-          <div class="kpi" style="padding:14px"><div class="l">Іс-шаралар</div><div class="v" style="font-size:1.7rem" data-k="ev">12</div></div>
+          <div class="kpi" style="padding:14px"><div class="l">Іс-шаралар</div><div class="v" style="font-size:1.7rem" data-k="ev">—</div></div>
           <div class="kpi" style="padding:14px"><div class="l">Қатысушылар</div><div class="v" style="font-size:1.7rem" data-k="part">—</div></div>
           <div class="kpi" style="padding:14px"><div class="l">Жүлдегерлер</div><div class="v" style="font-size:1.7rem" data-k="win">—</div></div>
         </div>
@@ -260,26 +260,26 @@
 <footer class="foot">
   <div class="container">
     <span>© 2026 «Шамшырақ» · Педагогикалық идеялар фестивалі</span>
-    <span class="demo-note">Демо нұсқа: оқушылар мен сандар ойдан алынған үлгі</span>
+    <span><a href="admin.html" style="color:inherit">Әкімшіге кіру</a></span>
   </div>
 </footer>
 
 <script src="assets/vendor/qrcode.js"></script>
-<script src="assets/js/store.js"></script>
+<script src="assets/vendor/supabase.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/util.js"></script>
 <script src="assets/js/site.js"></script>
 <script>
-  // Мини-дашборд пен QR
-  const d = SH.load();
-  const part = new Set(d.regs.map(r => r.studentId)).size;
-  const win = d.regs.filter(r => r.place).length;
-  document.querySelector('[data-k="ev"]').textContent = d.events.length;
-  document.querySelector('[data-k="part"]').textContent = part;
-  document.querySelector('[data-k="win"]').textContent = win;
-  const bySub = {};
-  d.regs.filter(r => r.place).forEach(r => { const e = d.events.find(x => x.id === r.eventId); if (e.subject) bySub[e.subject] = (bySub[e.subject] || 0) + 1; });
-  const topSubs = Object.entries(bySub).sort((a, b) => b[1] - a[1]).slice(0, 4), mx = Math.max(...topSubs.map(x => x[1]), 1);
-  document.getElementById('mini-bars').innerHTML = topSubs.map(([s, v]) => `<div class="bar"><span>${SH.esc(s)}</span><div class="track"><div class="fill" style="width:${v / mx * 100}%"></div></div><b>${v}</b></div>`).join('');
+{
   document.getElementById('site-qr').innerHTML = SH.qrSVG(SH.baseURL());
+  const sb = SH.db(), set = (k, v) => document.querySelector(`[data-k="${k}"]`).textContent = v;
+  if (sb) sb.rpc('public_stats').then(({ data: d }) => {
+    if (!d) return;
+    set('ev', d.events); set('part', d.participants); set('win', d.winners);
+    const top = (d.by_subject || []).slice(0, 4), mx = Math.max(1, ...top.map(x => x.n));
+    document.getElementById('mini-bars').innerHTML = top.map(x => `<div class="bar"><span>${SH.esc(x.subject)}</span><div class="track"><div class="fill" style="width:${x.n / mx * 100}%"></div></div><b>${x.n}</b></div>`).join('');
+  });
+}
 </script>
 </body>
 </html>
