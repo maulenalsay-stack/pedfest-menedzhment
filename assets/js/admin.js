@@ -65,13 +65,14 @@
 
   // Оқушыны табу немесе жасау
   function findStudent(name, cls) {
-    const n = I.normName(name), same = S.students.filter(s => I.normName(s.full_name) === n);
-    if (same.length <= 1) return same[0];
-    return same.find(s => (s.class_name || '') === (cls || '')) || same.find(s => I.gradeOf(s.class_name) === I.gradeOf(cls)) || same[0];
+    // Аттас балалар: сыныбы 1-ден артық өзгеше болса — басқа оқушы (мыс. 7 және 11 сынып)
+    const n = I.normName(name), g = I.gradeOf(cls);
+    const same = S.students.filter(s => I.normName(s.full_name) === n && (g == null || I.gradeOf(s.class_name) == null || Math.abs(I.gradeOf(s.class_name) - g) <= 1));
+    return same.find(s => (s.class_name || '') === (cls || '')) || same.find(s => I.gradeOf(s.class_name) === g) || same[0];
   }
   async function ensureStudents(recs, eventDate) {
     const missing = [], seen = new Set();
-    recs.forEach(r => { if (!findStudent(r.full_name, r.class_name) && !seen.has(I.normName(r.full_name))) { seen.add(I.normName(r.full_name)); missing.push({ full_name: r.full_name, class_name: r.class_name, grade: I.gradeOf(r.class_name) }); } });
+    recs.forEach(r => { const k = I.normName(r.full_name) + '|' + I.gradeOf(r.class_name); if (!findStudent(r.full_name, r.class_name) && !seen.has(k)) { seen.add(k); missing.push({ full_name: r.full_name, class_name: r.class_name, grade: I.gradeOf(r.class_name) }); } });
     if (missing.length) {
       const { data, error } = await sb.from('students').insert(missing).select();
       if (error) throw error; S.students.push(...data);
