@@ -95,7 +95,7 @@
     const ins = [], upd = [];
     for (const r of recs) {
       const pid = isTeacher ? S.teachers.find(t => I.normName(t.full_name) === I.normName(r.full_name)).id : findStudent(r.full_name, r.class_name).id;
-      const row = { event_id: e.id, [isTeacher ? 'teacher_id' : 'student_id']: pid, class_at_event: r.class_name || null, score: r.score, place: r.place, award: r.award, mentor_name: r.mentor_name || null };
+      const row = { event_id: e.id, [isTeacher ? 'teacher_id' : 'student_id']: pid, class_at_event: r.class_name || null, score: r.score, place: r.place, award: r.award, nomination: r.nomination || null, mentor_name: r.mentor_name || null };
       const ex = S.parts.find(p => p.event_id === e.id && (isTeacher ? p.teacher_id : p.student_id) === pid);
       ex ? upd.push([ex.id, row]) : (ins.some(x => x[isTeacher ? 'teacher_id' : 'student_id'] === pid) || ins.push(row));
     }
@@ -110,11 +110,12 @@
     const win = pe.filter(p => p.place);
     const people = new Set(pe.map(p => p.student_id || p.teacher_id)).size;
     const upcoming = S.events.filter(e => e.status !== 'done').sort((a, b) => a.event_date.localeCompare(b.event_date)).slice(0, 5);
-    const bySub = {}; win.forEach(p => { const s = p.e.subject || 'Басқа'; bySub[s] = (bySub[s] || 0) + 1; });
+    const cat = p => SH.TYPES[p.e.type] || 'Басқа';
+    const bySub = {}; win.forEach(p => { const s = cat(p); bySub[s] = (bySub[s] || 0) + 1; });
     const subs = Object.entries(bySub).sort((a, b) => b[1] - a[1]).slice(0, 10), mx = Math.max(1, ...subs.map(x => x[1]));
     const lv = SH.LEVELS.filter(l => win.some(p => p.e.level === l));
-    const sset = [...new Set(win.map(p => p.e.subject || 'Басқа'))];
-    const cnt = (s, l) => win.filter(p => (p.e.subject || 'Басқа') === s && p.e.level === l).length;
+    const sset = Object.values(SH.TYPES).filter(t => win.some(p => cat(p) === t));
+    const cnt = (s, l) => win.filter(p => cat(p) === s && p.e.level === l).length;
     const hmax = Math.max(1, ...sset.flatMap(s => lv.map(l => cnt(s, l))));
     const years = {}; pe.forEach(p => { const y = SH.academicYear(p.e.event_date); years[y] = years[y] || { w: 0, t: 0 }; years[y].t++; if (p.place) years[y].w++; });
     const ys = Object.entries(years).sort(), ymx = Math.max(1, ...ys.map(y => y[1].w));
@@ -129,13 +130,13 @@
       <div class="kpi"><div class="l">Оқушылар базасы</div><div class="v">${S.students.length}</div><div class="d">${S.teachers.length} мұғалім</div></div>
     </div>
     <div class="grid two">
-      <section class="panel"><h2>Пәндер бойынша жүлделер</h2>
+      <section class="panel"><h2>Санат бойынша жүлделер</h2>
         <div class="bars">${subs.map(([s, v]) => `<div class="bar"><span>${esc(s)}</span><div class="track"><div class="fill" style="width:${v / mx * 100}%"></div></div><b>${v}</b></div>`).join('') || '<div class="empty">Хаттамалар енгізілгенде осында шығады.</div>'}</div></section>
       <section class="panel"><h2>Жақын іс-шаралар <button class="btn btn-line btn-s" data-go="events">Барлығы</button></h2>
         ${upcoming.map(e => { const d = SH.fmtDate(e.event_date); return `<div class="up"><div class="ev-date"><b>${d.d}</b><span>${d.m}</span></div><div style="min-width:0"><b>${esc(e.title)}</b><br><span class="pill ${e.status}">${SH.STATUS[e.status]}</span> <span class="muted" style="font-size:.82rem">${S.regs.filter(r => r.event_id === e.id && r.status !== 'rejected').length} өтінім</span></div></div>`; }).join('') || '<div class="empty">Алдағы іс-шара жоқ.</div>'}</section>
     </div>
     <div class="grid two">
-      <section class="panel"><h2>Жүлделер картасы <span class="pill">пән × деңгей</span></h2>
+      <section class="panel"><h2>Жүлделер картасы <span class="pill">санат × деңгей</span></h2>
         ${sset.length ? `<div class="heat" style="grid-template-columns:130px repeat(${lv.length},minmax(70px,1fr))"><span></span>${lv.map(l => `<span class="h">${esc(l)}</span>`).join('')}
           ${sset.map(s => `<span class="h" style="place-items:center start">${esc(s)}</span>` + lv.map(l => { const v = cnt(s, l), a = v / hmax; return `<span class="c" style="background:${v ? `rgb(15 118 110/${.15 + a * .85})` : '#f1ede4'};color:${a > .5 ? '#fff' : '#14203a'}">${v || '·'}</span>`; }).join('')).join('')}</div>
           <p class="muted" style="font-size:.82rem;margin:12px 0 0">Қою түс — жүлде көп. Бос ұяшық — сол деңгейде жүлде жоқ: басқару шешіміне арналған белгі.</p>` : '<div class="empty">Дерек жоқ.</div>'}</section>
@@ -145,18 +146,19 @@
   }
 
   /* ---------- Іс-шаралар ---------- */
-  let evFilter = '';
+  let evFilter = '', evType = '';
   function events() {
     const q = evFilter.toLowerCase();
-    const rows = S.events.filter(e => !q || (e.title + ' ' + (e.subject || '') + ' ' + e.level).toLowerCase().includes(q));
+    const rows = S.events.filter(e => (!evType || e.type === evType) && (!q || (e.title + ' ' + (e.subject || '') + ' ' + e.level).toLowerCase().includes(q)));
     V.innerHTML = head('Жоспарлау және ұйымдастыру', 'Іс-шаралар', `<button class="btn btn-primary" data-act="new-ev">+ Жаңа іс-шара</button>`) + `
-    <div class="toolbar"><label class="vh" for="ev-q">Іздеу</label><input class="input" id="ev-q" type="search" placeholder="Атауы, пәні, деңгейі бойынша іздеу" value="${esc(evFilter)}" style="max-width:420px"></div>
+    <div class="toolbar"><div class="seg" role="group" aria-label="Санат бойынша сүзгі" id="ev-type">${[['', 'Барлығы'], ['olympiad', 'Олимпиадалар'], ['contest', 'Шығармашылық'], ['teacher', 'Кәсіби'], ['project', 'Ғылыми жобалар']].map(([k, v]) => `<button aria-pressed="${evType === k}" data-t="${k}">${v} <span class="muted">${S.events.filter(e => !k || e.type === k).length}</span></button>`).join('')}</div><label class="vh" for="ev-q">Іздеу</label><input class="input" id="ev-q" type="search" placeholder="Атауы, пәні, деңгейі бойынша іздеу" value="${esc(evFilter)}" style="max-width:420px"></div>
     <div class="table-wrap"><table class="t"><thead><tr><th>Күні</th><th>Атауы</th><th>Деңгей</th><th>Қатысушы</th><th>Күйі</th><th></th></tr></thead><tbody>
     ${rows.map(e => `<tr><td style="white-space:nowrap">${SH.fmtDate(e.event_date).full}</td><td><b>${esc(e.title)}</b><div class="muted" style="font-size:.82rem">${SH.TYPES[e.type]}${e.subject ? ' · ' + esc(e.subject) : ''}${e.grades ? ' · ' + esc(e.grades) : ''}${e.published ? '' : ' · <b>жарияланбаған</b>'}</div></td>
       <td><span class="pill ${SH.levelClass(e.level)}">${esc(e.level)}</span></td><td>${S.parts.filter(p => p.event_id === e.id).length}</td>
       <td><select class="input sm" data-status="${e.id}" aria-label="Күйі">${Object.entries(SH.STATUS).map(([k, v]) => `<option value="${k}" ${k === e.status ? 'selected' : ''}>${v}</option>`).join('')}</select></td>
       <td class="acts"><button class="btn btn-line btn-s" data-res="${e.id}">Нәтиже</button><button class="btn btn-line btn-s" data-edit-ev="${e.id}">Өзгерту</button><button class="icon-btn" data-del-ev="${e.id}" aria-label="Жою">🗑</button></td></tr>`).join('') || '<tr><td colspan="6"><div class="empty">Іс-шара жоқ. «+ Жаңа іс-шара» батырмасын басыңыз.</div></td></tr>'}
     </tbody></table></div>`;
+    $$('#ev-type button').forEach(b => b.addEventListener('click', () => { evType = b.dataset.t; events(); }));
     $('#ev-q').addEventListener('input', ev => { evFilter = ev.target.value; const p = ev.target.selectionStart; events(); $('#ev-q').focus(); $('#ev-q').setSelectionRange(p, p); });
   }
   let editingEv = null;
@@ -194,14 +196,15 @@
       <details class="auto"><summary class="btn btn-line btn-s">Балл бойынша орын беру</summary>
         <div class="auto-body">I орын ≥ <input class="input sm" id="th1" type="number" value="85"> II ≥ <input class="input sm" id="th2" type="number" value="75"> III ≥ <input class="input sm" id="th3" type="number" value="65"> <button class="btn btn-primary btn-s" data-act="auto-place">Қолдану</button></div></details>
     </div>
-    <div class="table-wrap"><table class="t"><thead><tr><th>#</th><th>${isT ? 'Мұғалім' : 'Оқушы'}</th><th>Сынып</th><th>Балл</th><th>Орын</th><th>Басқа марапат</th><th>Жетекші</th><th></th></tr></thead><tbody>
+    <div class="table-wrap"><table class="t"><thead><tr><th>#</th><th>${isT ? 'Мұғалім' : 'Оқушы'}</th><th>Сынып</th><th>Бағыты</th><th>Балл</th><th>Орын</th><th>Басқа марапат</th><th>Жетекші</th><th></th></tr></thead><tbody>
       ${list.map((p, i) => `<tr><td>${i + 1}</td><td><b>${esc(who(p))}</b></td>
         <td><input class="input sm" style="width:70px" data-f="class_at_event" data-p="${p.id}" value="${esc(p.class_at_event || '')}" aria-label="Сынып"></td>
+        <td><input class="input sm" style="width:110px" data-f="nomination" data-p="${p.id}" value="${esc(p.nomination || '')}" aria-label="Бағыты"></td>
         <td><input class="input sm" style="width:80px" type="number" min="0" step="0.5" data-f="score" data-p="${p.id}" value="${p.score ?? ''}" aria-label="Балл"></td>
         <td><select class="input sm" data-f="place" data-p="${p.id}" aria-label="Орын"><option value="">—</option>${[1, 2, 3].map(n => `<option value="${n}" ${p.place === n ? 'selected' : ''}>${SH.roman(n)} орын</option>`).join('')}</select></td>
         <td><input class="input sm" style="width:140px" data-f="award" data-p="${p.id}" value="${esc(p.award || '')}" aria-label="Басқа марапат"></td>
         <td><input class="input sm" style="width:150px" list="teach-list" data-f="mentor_name" data-p="${p.id}" value="${esc(p.mentor_name || '')}" aria-label="Жетекші"></td>
-        <td class="acts">${p.place || p.award ? `<button class="btn btn-line btn-s" data-cert="${p.id}">Диплом</button>` : ''}<button class="icon-btn" data-del-pt="${p.id}" aria-label="Жою">🗑</button></td></tr>`).join('') || `<tr><td colspan="8"><div class="empty">Қатысушы жоқ. Хаттаманы «Хаттамадан импорттау» арқылы қосыңыз.</div></td></tr>`}
+        <td class="acts">${p.place || p.award ? `<button class="btn btn-line btn-s" data-cert="${p.id}">Диплом</button>` : ''}<button class="icon-btn" data-del-pt="${p.id}" aria-label="Жою">🗑</button></td></tr>`).join('') || `<tr><td colspan="9"><div class="empty">Қатысушы жоқ. Хаттаманы «Хаттамадан импорттау» арқылы қосыңыз.</div></td></tr>`}
     </tbody></table></div>
     <p class="muted" style="font-size:.88rem;margin-top:12px">Өзгеріс бірден сақталады және порталда жарияланады. Порталда аты-жөні қысқартылып көрсетіледі.</p>`;
     $('#sc-ev').addEventListener('change', ev => results(ev.target.value));
@@ -227,8 +230,8 @@
     $('#imp-preview').innerHTML = `<div class="table-wrap"><table class="t"><thead><tr>${Array.from({ length: w }, (_, i) => `<th><label class="vh" for="role${i}">${i + 1}-баған</label><select class="input sm" id="role${i}" data-role="${i}">${Object.entries(I.ROLES).map(([k, v]) => `<option value="${k}" ${IMP.roles[i] === k ? 'selected' : ''}>${v}</option>`).join('')}</select></th>`).join('')}</tr></thead>
       <tbody>${IMP.rows.slice(0, 8).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}${IMP.rows.length > 8 ? `<tr><td colspan="${w}" class="muted">… тағы ${IMP.rows.length - 8} жол</td></tr>` : ''}</tbody></table></div>
       <h3 style="font-size:1rem;margin:16px 0 8px">Нәтижесі: ${recs.length} қатысушы</h3>
-      <div class="table-wrap"><table class="t"><thead><tr><th>Аты-жөні</th><th>Сынып</th><th>Балл</th><th>Орын / марапат</th><th>Жетекші</th><th>Базада</th></tr></thead><tbody>
-      ${recs.slice(0, 50).map(r => `<tr><td>${esc(r.full_name)}</td><td>${esc(r.class_name || '')}</td><td>${r.score ?? ''}</td><td>${medal(r.place, r.award)}</td><td>${esc(r.mentor_name || '')}</td><td>${findStudent(r.full_name, r.class_name) ? '<span class="pill reg">бар</span>' : '<span class="pill">жаңа</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+      <div class="table-wrap"><table class="t"><thead><tr><th>Аты-жөні</th><th>Сынып</th><th>Бағыты</th><th>Балл</th><th>Орын / марапат</th><th>Жетекші</th><th>Базада</th></tr></thead><tbody>
+      ${recs.slice(0, 50).map(r => `<tr><td>${esc(r.full_name)}</td><td>${esc(r.class_name || '')}</td><td>${esc(r.nomination || '')}</td><td>${r.score ?? ''}</td><td>${medal(r.place, r.award)}</td><td>${esc(r.mentor_name || '')}</td><td>${findStudent(r.full_name, r.class_name) ? '<span class="pill reg">бар</span>' : '<span class="pill">жаңа</span>'}</td></tr>`).join('')}</tbody></table></div>`;
     $('#imp-sum').textContent = `${recs.length} қатысушы, жүлдегер — ${recs.filter(r => r.place).length}`;
     $('#imp-go').disabled = !recs.length || !IMP.roles.includes('name');
   }
@@ -268,7 +271,7 @@
       <h2>${p.place ? SH.roman(p.place) + ' ДӘРЕЖЕЛІ ДИПЛОМ' : esc((p.award || '').toUpperCase())}</h2>
       <div style="font-size:1.05rem;color:var(--ink-2)">марапатталады</div>
       <div class="who">${esc(who(p))}</div>
-      <div style="font-size:1.05rem;max-width:72%">${isT ? '' : (p.class_at_event ? esc(p.class_at_event) + ' сынып оқушысы, ' : '')}${esc(title)} ${isT ? 'байқауындағы' : 'іс-шарасындағы'} жетістігі үшін${p.mentor_name ? `<br><span style="color:var(--ink-3);font-size:.92rem">Жетекшісі: ${esc(p.mentor_name)}</span>` : ''}</div>
+      <div style="font-size:1.05rem;max-width:72%">${isT ? '' : (p.class_at_event ? esc(p.class_at_event) + ' сынып оқушысы, ' : '')}${esc(title)} ${isT || e.type === 'contest' ? 'байқауындағы' : e.type === 'olympiad' ? 'олимпиадасындағы' : 'іс-шарасындағы'}${p.nomination ? ' «' + esc(p.nomination) + '» бағыты бойынша' : ''} жетістігі үшін${p.mentor_name ? `<br><span style="color:var(--ink-3);font-size:.92rem">Жетекшісі: ${esc(p.mentor_name)}</span>` : ''}</div>
       <div class="bottom">
         <div style="font-size:.9rem;color:var(--ink-2)">${SH.fmtDate(e.event_date).full}<br>Директордың ғылыми ісі жөніндегі орынбасары ____________ Ш. Н. Эркинова<br><span style="font-size:.8rem;color:var(--ink-3)">Тексеру коды: ${esc(p.cert_code)}</span></div>
         <div class="qr">${SH.qrSVG(url)}</div>
@@ -277,13 +280,13 @@
   function showDoc(title, html) { $('#doc-title').textContent = title; $('#print-area').innerHTML = html; $('#doc-dlg').showModal(); }
   function protocol() {
     const e = evt(curEv), list = S.parts.filter(p => p.event_id === curEv).sort((a, b) => (a.place || 9) - (b.place || 9) || (b.score ?? -1) - (a.score ?? -1));
-    const hasScore = list.some(p => p.score != null);
+    const hasScore = list.some(p => p.score != null), hasNom = list.some(p => p.nomination);
     showDoc('Хаттама', `<div class="doc">
       <p style="text-align:center;font-weight:bold;margin:0">№175 «Жаңа ғасыр» гимназиясы</p>
       <p style="text-align:center;font-weight:bold">${esc(e.title)}<br>қорытындысы бойынша ХАТТАМА</p>
       <p>Өткізілген күні: ${SH.fmtDate(e.event_date).full}. Деңгейі: ${esc(e.level)}.${e.grades ? ' Қатысушылар: ' + esc(e.grades) + '.' : ''} Барлығы: ${list.length}.</p>
-      <table border="1" cellpadding="6"><tr><th>№</th><th>Аты-жөні</th><th>Сынып</th>${hasScore ? '<th>Балл</th>' : ''}<th>Нәтиже</th><th>Жетекші</th></tr>
-      ${list.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(who(p))}</td><td>${esc(p.class_at_event || '')}</td>${hasScore ? `<td>${p.score ?? ''}</td>` : ''}<td>${esc(SH.placeLabel(p.place, p.award))}</td><td>${esc(p.mentor_name || '')}</td></tr>`).join('')}</table>
+      <table border="1" cellpadding="6"><tr><th>№</th><th>Аты-жөні</th><th>Сынып</th>${hasNom ? '<th>Бағыты</th>' : ''}${hasScore ? '<th>Балл</th>' : ''}<th>Нәтиже</th><th>Жетекші</th></tr>
+      ${list.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(who(p))}</td><td>${esc(p.class_at_event || '')}</td>${hasNom ? `<td>${esc(p.nomination || '')}</td>` : ''}${hasScore ? `<td>${p.score ?? ''}</td>` : ''}<td>${esc(SH.placeLabel(p.place, p.award))}</td><td>${esc(p.mentor_name || '')}</td></tr>`).join('')}</table>
       <p style="margin-top:30px">Қазылар алқасының төрағасы: ____________<br><br>Директордың ғылыми ісі жөніндегі орынбасары: ____________ Ш. Н. Эркинова</p></div>`);
   }
 

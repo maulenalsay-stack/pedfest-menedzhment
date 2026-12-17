@@ -54,10 +54,12 @@ create table if not exists public.participations (
   place smallint check (place between 1 and 3),
   award text check (char_length(award) <= 80),          -- «Гран-при», «Алғыс хат» т.б.
   mentor_name text check (char_length(mentor_name) <= 120),
+  nomination text check (char_length(nomination) <= 80),   -- бағыты: «Сурет», «Эссе», «Жас ақын»
   cert_code text unique default ('SH-' || upper(substr(md5(gen_random_uuid()::text), 1, 8))),
   created_at timestamptz not null default now(),
   check ((student_id is null) <> (teacher_id is null))
 );
+alter table public.participations add column if not exists nomination text check (char_length(nomination) <= 80);
 create unique index if not exists part_event_student_uq on public.participations (event_id, student_id) where student_id is not null;
 create unique index if not exists part_event_teacher_uq on public.participations (event_id, teacher_id) where teacher_id is not null;
 create index if not exists part_student_idx on public.participations (student_id);
@@ -155,11 +157,12 @@ language sql immutable set search_path = '' as $$
     else (extract(year from d)::int - 1) || '–' || extract(year from d)::int end;
 $$;
 
+drop function if exists public.public_results(uuid);
 create or replace function public.public_results(p_event uuid)
-returns table (pos bigint, name text, class_name text, score numeric, place smallint, award text)
+returns table (pos bigint, name text, class_name text, nomination text, score numeric, place smallint, award text)
 language sql stable security definer set search_path = '' as $$
   select row_number() over (order by p.place nulls last, p.score desc nulls last),
-         public.short_name(coalesce(s.full_name, t.full_name)), p.class_at_event, p.score, p.place, p.award
+         public.short_name(coalesce(s.full_name, t.full_name)), p.class_at_event, p.nomination, p.score, p.place, p.award
   from public.participations p
   join public.events e on e.id = p.event_id and e.published
   left join public.students s on s.id = p.student_id

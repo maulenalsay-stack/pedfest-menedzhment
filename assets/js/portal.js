@@ -93,9 +93,9 @@
     $('#res-table').innerHTML = '<tbody><tr><td class="muted">Жүктелуде…</td></tr></tbody>';
     const { data, error } = await sb.rpc('public_results', { p_event: id });
     if (error) return SH.toast(SH.errText(error), true);
-    const hasScore = data.some(r => r.score != null);
-    $('#res-table').innerHTML = `<caption class="vh">Нәтижелер кестесі</caption><thead><tr><th>#</th><th>Қатысушы</th><th>Сынып</th>${hasScore ? '<th>Балл</th>' : ''}<th>Нәтиже</th></tr></thead><tbody>` +
-      (data.length ? data.map(r => `<tr><td>${r.pos}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.class_name || '')}</td>${hasScore ? `<td>${r.score ?? '—'}</td>` : ''}<td>${medal(r.place, r.award)}</td></tr>`).join('') : '<tr><td colspan="5"><div class="empty">Нәтиже әлі енгізілмеген.</div></td></tr>') + '</tbody>';
+    const hasScore = data.some(r => r.score != null), hasNom = data.some(r => r.nomination);
+    $('#res-table').innerHTML = `<caption class="vh">Нәтижелер кестесі</caption><thead><tr><th>#</th><th>Қатысушы</th><th>Сынып</th>${hasNom ? '<th>Бағыты</th>' : ''}${hasScore ? '<th>Балл</th>' : ''}<th>Нәтиже</th></tr></thead><tbody>` +
+      (data.length ? data.map(r => `<tr><td>${r.pos}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.class_name || '')}</td>${hasNom ? `<td>${esc(r.nomination || '')}</td>` : ''}${hasScore ? `<td>${r.score ?? '—'}</td>` : ''}<td>${medal(r.place, r.award)}</td></tr>`).join('') : '<tr><td colspan="6"><div class="empty">Нәтиже әлі енгізілмеген.</div></td></tr>') + '</tbody>';
   }
   $('#res-ev').addEventListener('change', results);
 

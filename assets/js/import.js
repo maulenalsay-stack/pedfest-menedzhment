@@ -1,7 +1,7 @@
 /* Хаттама кестесін (Word/Excel-ден көшірілген мәтін) талдау.
    Тәуелсіз модуль: браузерде window.SHImport, Node-та module.exports. */
 (function (root) {
-  const ROLES = { name: 'Аты-жөні', class: 'Сынып', score: 'Балл', place: 'Орын / марапат', mentor: 'Жетекші', skip: 'Өткізу' };
+  const ROLES = { name: 'Аты-жөні', class: 'Сынып', score: 'Балл', place: 'Орын / марапат', nomination: 'Бағыты', mentor: 'Жетекші', skip: 'Өткізу' };
 
     function normClass(v) {
     v = String(v || '').trim().replace(/сынып|класс|кл\.?/gi, '').replace(/[«»"'\-\s.]/g, '').toUpperCase();
@@ -66,6 +66,7 @@
       const s = h.toLowerCase();
       if (/жетекші|руковод|мұғалім|учитель/.test(s)) roles[i] = 'mentor';
       else if (/аты|фио|оқушы|ф\.и\.о|қатысушы/.test(s)) roles[i] = 'name';
+      else if (/бағыт|номинац|секция|направлен|жанр/.test(s)) roles[i] = 'nomination';
       else if (/сынып|класс/.test(s)) roles[i] = 'class';
       else if (/балл/.test(s)) roles[i] = 'score';
       else if (/орын|место|нәтиже|марапат|дәреже/.test(s)) roles[i] = 'place';
@@ -80,7 +81,7 @@
       const get = k => col(k) >= 0 ? r[col(k)] : '';
       const pl = normPlace(get('place'));
       const cls = normClass(get('class'));
-      return { full_name: get('name').replace(/\s+/g, ' ').trim(), class_name: cls || null, grade: gradeOf(cls), score: normScore(get('score')), place: pl.place, award: pl.award, mentor_name: get('mentor').replace(/\s+/g, ' ').trim() || null };
+      return { full_name: get('name').replace(/\s+/g, ' ').trim(), class_name: cls || null, grade: gradeOf(cls), score: normScore(get('score')), place: pl.place, award: pl.award, mentor_name: get('mentor').replace(/\s+/g, ' ').trim() || null, nomination: get('nomination').replace(/\s+/g, ' ').trim().slice(0, 80) || null };
     }).filter(x => x.full_name.length >= 2 && !/^\d+$/.test(x.full_name));
   }
 
