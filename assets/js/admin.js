@@ -21,6 +21,16 @@
     if (await checkAdmin()) start();
   });
   $('#logout').addEventListener('click', async () => { await sb.auth.signOut(); location.reload(); });
+  $('#pw-open').addEventListener('click', () => { $('#pw-form').reset(); $('#pw-err').textContent = ''; $('#pw-dlg').showModal(); });
+  $('#pw-form').addEventListener('submit', async e => {
+    if (e.submitter?.value !== 'ok') return;
+    e.preventDefault();
+    const a = $('#pw-1').value, b = $('#pw-2').value;
+    if (a !== b) { $('#pw-err').textContent = 'Құпия сөздер сәйкес келмейді.'; return; }
+    const { error } = await sb.auth.updateUser({ password: a });
+    if (error) { $('#pw-err').textContent = SH.errText(error); return; }
+    $('#pw-dlg').close(); SH.toast('Құпия сөз өзгертілді.');
+  });
 
   /* ---------- Деректер ---------- */
   const S = { events: [], teachers: [], students: [], parts: [], regs: [], notices: [] };

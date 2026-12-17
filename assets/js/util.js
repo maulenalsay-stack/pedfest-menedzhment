@@ -47,6 +47,8 @@
     if (/row-level security|permission denied/i.test(m)) return 'Бұл әрекетке рұқсат жоқ.';
     if (/Failed to fetch|NetworkError/i.test(m)) return 'Интернет байланысын тексеріңіз.';
     if (/duplicate key/i.test(m)) return 'Мұндай жазба бұрыннан бар.';
+    if (/should be different/i.test(m)) return 'Жаңа құпия сөз ескісінен өзгеше болуы керек.';
+    if (/at least|weak|Password should/i.test(m)) return 'Құпия сөз тым қысқа немесе әлсіз.';
     return m;
   }
   // 1000 жолдан көп болса да бәрін алу

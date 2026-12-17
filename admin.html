@@ -53,11 +53,24 @@
       <button data-view="notify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>Хабарландыру</button>
     </nav>
     <a class="btn btn-ghost btn-s" href="portal.html" target="_blank" rel="noopener">Порталды ашу ↗</a>
-    <div class="who"><span class="av">ЭШ</span><div style="min-width:0"><b style="color:#fff">Эркинова Ш. Н.</b><br><span id="who-mail" style="overflow-wrap:anywhere"></span><br><button class="linkbtn" id="logout">Шығу</button></div></div>
+    <div class="who"><span class="av">ЭШ</span><div style="min-width:0"><b style="color:#fff">Эркинова Ш. Н.</b><br><span id="who-mail" style="overflow-wrap:anywhere"></span><br><button class="linkbtn" id="pw-open">Құпия сөзді өзгерту</button> · <button class="linkbtn" id="logout">Шығу</button></div></div>
   </aside>
   <main class="main" id="view" tabindex="-1"><p class="muted">Жүктелуде…</p></main>
 </div>
 </div>
+
+<!-- Құпия сөз -->
+<dialog id="pw-dlg" aria-labelledby="pw-title">
+  <form method="dialog" id="pw-form">
+    <div class="dlg-head"><h2 id="pw-title">Құпия сөзді өзгерту</h2><button class="x" value="cancel" aria-label="Жабу" formnovalidate>×</button></div>
+    <div class="dlg-body form-grid">
+      <div class="field full"><label for="pw-1">Жаңа құпия сөз (кемінде 8 таңба)</label><input class="input" id="pw-1" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></div>
+      <div class="field full"><label for="pw-2">Қайталаңыз</label><input class="input" id="pw-2" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></div>
+      <p class="err full" id="pw-err" role="alert"></p>
+    </div>
+    <div class="dlg-foot"><button class="btn btn-line" value="cancel" formnovalidate>Болдырмау</button><button class="btn btn-primary" value="ok">Сақтау</button></div>
+  </form>
+</dialog>
 
 <!-- Іс-шара -->
 <dialog id="ev-dlg" aria-labelledby="ev-title">
