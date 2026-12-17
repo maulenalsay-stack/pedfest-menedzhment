@@ -44,9 +44,11 @@
   $$('#f-type button').forEach(b => b.addEventListener('click', () => { $$('#f-type button').forEach(x => x.setAttribute('aria-pressed', x === b)); fType = b.dataset.v; cal(); }));
   $('#f-level').addEventListener('change', cal); $('#f-q').addEventListener('input', cal);
   const count = id => (ST.counts || {})[id] || 0;
+  // Тіркелу тек мектепішілік кезеңге ашылады
+  const canReg = e => e.status === 'reg' && e.level === 'Мектепішілік';
   function evRow(e) {
     const d = SH.fmtDate(e.event_date), n = count(e.id);
-    const act = e.status === 'reg' ? `<button class="btn btn-primary btn-s" data-reg="${e.id}">Тіркелу</button>`
+    const act = canReg(e) ? `<button class="btn btn-primary btn-s" data-reg="${e.id}">Тіркелу</button>`
       : e.status === 'done' ? (n ? `<button class="btn btn-line btn-s" data-res="${e.id}">Нәтиже</button>` : '') : '';
     return `<article class="ev"><div class="ev-date"><b>${d.d}</b><span>${d.m} ${d.y}</span></div>
       <div><h3>${esc(e.title)}</h3><div class="meta"><span class="pill ${SH.levelClass(e.level)}">${esc(e.level)}</span><span class="pill">${SH.TYPES[e.type] || ''}</span>
@@ -67,7 +69,7 @@
 
   // Тіркелу
   function openReg(id) {
-    const open = EV.filter(e => e.status === 'reg');
+    const open = EV.filter(canReg);
     if (!open.length) { SH.toast('Қазір тіркелуі ашық іс-шара жоқ.'); return; }
     $('#reg-form').reset();
     $('#r-ev').innerHTML = open.map(e => `<option value="${e.id}">${esc(e.title)} · ${SH.fmtDate(e.event_date).full}</option>`).join('');

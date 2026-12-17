@@ -123,7 +123,7 @@ create policy "participations: admin" on public.participations for all to authen
 -- Оқушы өзі тіркеледі: тек тіркелуі ашық іс-шараға, тек «pending» күйінде
 drop policy if exists "registrations: public insert" on public.registrations;
 create policy "registrations: public insert" on public.registrations for insert to anon, authenticated
-  with check (status = 'pending' and consent and exists (select 1 from public.events e where e.id = event_id and e.status = 'reg' and e.published));
+  with check (status = 'pending' and consent and exists (select 1 from public.events e where e.id = event_id and e.status = 'reg' and e.level = 'Мектепішілік' and e.published));
 drop policy if exists "registrations: admin" on public.registrations;
 create policy "registrations: admin" on public.registrations for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
 
