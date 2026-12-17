@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сахна режимі — Шамшырақ</title>
+<meta name="theme-color" content="#060d1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060d1f'/%3E%3Cpath d='M26 54l3-30h6l3 30z' fill='%23fbf7ef'/%3E%3Ccircle cx='32' cy='18' r='7' fill='%23f5a524'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@1,500&family=Montserrat:wght@600;700;800;900&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  html,body{height:100%;overflow:hidden;background:var(--night-950);color:#fff}
+  .deck{position:relative;height:100vh;width:100vw}
+  .slide{position:absolute;inset:0;display:grid;place-items:center;padding:6vh 7vw;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s;background:radial-gradient(1100px 700px at 80% 15%,rgb(245 165 36/.14),transparent 60%),radial-gradient(900px 600px at 0% 110%,rgb(40 66 127/.5),transparent 60%)}
+  .slide.on{opacity:1;visibility:visible}
+  .slide>div{width:min(1400px,100%)}
+  .slide .in{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .slide.on .in{opacity:1;transform:none}
+  .slide.on .in:nth-child(2){transition-delay:.12s}.slide.on .in:nth-child(3){transition-delay:.24s}.slide.on .in:nth-child(4){transition-delay:.36s}.slide.on .in:nth-child(5){transition-delay:.48s}
+  .big{font-family:var(--font-head);font-weight:900;font-size:clamp(3rem,8vw,8.5rem);line-height:.95;letter-spacing:-.04em;margin:0}
+  .h{font-family:var(--font-head);font-weight:800;font-size:clamp(2rem,4.2vw,4.4rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 4vh}
+  .sub{font-size:clamp(1.1rem,1.6vw,1.8rem);color:#c5cee6;max-width:52ch;line-height:1.45}
+  .glow{background:linear-gradient(180deg,#fff3d6,var(--amber-400) 55%,var(--amber-600));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .q{font-family:var(--font-serif);font-style:italic;font-size:clamp(1.8rem,3.6vw,3.8rem);line-height:1.25;max-width:26ch}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2vw}
+  .c{padding:3vh 2vw;border-radius:24px;background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.1)}
+  .c b{display:block;font-family:var(--font-head);font-size:clamp(1.1rem,1.5vw,1.6rem);margin-bottom:1vh}
+  .c span{color:#b9c4df;font-size:clamp(.95rem,1.1vw,1.2rem)}
+  .c .k{font-family:var(--font-head);font-weight:900;color:var(--amber-400);font-size:clamp(2rem,3vw,3.2rem);line-height:1;margin-bottom:1.5vh}
+  .hud{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;padding:14px 24px;font-size:.85rem;color:#8f9bb9;z-index:10}
+  .hud .prog{flex:1;height:3px;background:rgb(255 255 255/.1);border-radius:3px;overflow:hidden}
+  .hud .prog i{display:block;height:100%;background:var(--amber-400);transition:width .4s var(--ease)}
+  .timer{font-family:var(--font-head);font-weight:800;font-variant-numeric:tabular-nums;color:#fff;padding:6px 12px;border-radius:999px;background:rgb(255 255 255/.08);border:0;cursor:pointer}
+  .timer.warn{background:var(--amber-500);color:var(--night-950)}
+  .timer.over{background:var(--rose-600)}
+  .navbtn{background:rgb(255 255 255/.08);border:0;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem}
+  .flow{display:flex;flex-wrap:wrap;gap:1.2vw;align-items:center}
+  .flow span{padding:2vh 1.6vw;border-radius:18px;background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.12);font-family:var(--font-head);font-weight:800;font-size:clamp(1rem,1.6vw,1.7rem)}
+  .flow em{font-style:normal;color:var(--amber-400);font-size:1.8vw}
+  .qrbox{background:#fff;padding:18px;border-radius:24px;width:min(34vh,320px)}
+  .hint{position:fixed;top:16px;right:20px;font-size:.8rem;color:#6b7590;z-index:10}
+</style>
+</head>
+<body>
+<p class="hint">← → бос орын: слайд · T: таймер · F: толық экран · Esc: шығу</p>
+<main class="deck" id="deck" aria-live="polite">
+
+  <section class="slide on" aria-label="1"><div>
+    <div class="eyebrow in">Педагогикалық идеялар фестивалі · Білім беру жүйесіндегі менеджмент</div>
+    <h1 class="big in" style="margin:3vh 0"><span class="glow">Шамшырақ</span></h1>
+    <p class="sub in">Гимназияның ғылыми-әдістемелік жұмысын бір терезеден басқаратын цифрлық платформа</p>
+    <p class="in" style="margin-top:6vh;font-size:clamp(1rem,1.3vw,1.4rem)"><b>Эркинова Шахноза Нодирқызы</b><br><span style="color:#aab6d3">Директордың ғылыми ісі жөніндегі орынбасары · №175 «Жаңа ғасыр» гимназиясы</span></p>
+  </div></section>
+
+  <section class="slide" aria-label="2"><div>
+    <p class="q in">«Олимпиадаға бір күн қалды. Тізім — бір мұғалімнің Excel-інде, нәтиже — WhatsApp-та, хаттама — қағазда…»</p>
+    <p class="sub in" style="margin-top:5vh">Бұл — көптеген мектептегі ғылыми істер жөніндегі орынбасардың күнделікті жағдайы.</p>
+  </div></section>
+
+  <section class="slide" aria-label="3"><div>
+    <h2 class="h in">Мәселе: жұмыс көп, бірақ ол бір жерде емес</h2>
+    <div class="cards in">
+      <div class="c"><div class="k">01</div><b>Ақпарат шашыраңқы</b><span>Кесте, чат, қағаз — әр іс-шара әр жерде.</span></div>
+      <div class="c"><div class="k">02</div><b>Уақыт қағазға кетеді</b><span>Хаттама, сертификат, есеп — қолмен, қайта-қайта.</span></div>
+      <div class="c"><div class="k">03</div><b>Оқушының жолы көрінбейді</b><span>Дарынды баланың 5–11 сыныптағы жолы бір бетте жоқ.</span></div>
+      <div class="c"><div class="k">04</div><b>Шешім болжаммен</b><span>Әлсіз аймақ пен қолдау керек мұғалім кеш байқалады.</span></div>
+    </div>
+  </div></section>
+
+  <section class="slide" aria-label="4"><div>
+    <div class="eyebrow in">Идея</div>
+    <h2 class="big in" style="font-size:clamp(2.6rem,6vw,6.4rem);margin:3vh 0">Бір терезе.<br>Бір дерек.<br><span class="glow">Бір жүйе.</span></h2>
+    <p class="sub in">Олимпиада, байқау, ғылыми жоба, мұғалімдер байқауы — дайындықтан бастап есепке дейін бір платформада.</p>
+  </div></section>
+
+  <section class="slide" aria-label="5"><div>
+    <h2 class="h in">Басқару моделі: менеджменттің толық циклі</h2>
+    <div class="flow in"><span>Жоспарлау</span><em>→</em><span>Ұйымдастыру</span><em>→</em><span>Бақылау</span><em>→</em><span>Талдау</span><em>→</em><span class="glow" style="color:var(--amber-400)">Шешім</span></div>
+    <div class="cards in" style="margin-top:5vh">
+      <div class="c"><b>Жылдық күнтізбе</b><span>Барлық деңгей, жауапты мұғалім.</span></div>
+      <div class="c"><b>Онлайн тіркелу</b><span>Дайындық топтары, хабарландыру.</span></div>
+      <div class="c"><b>Автоматты рейтинг</b><span>Хаттама, QR-сертификат.</span></div>
+      <div class="c"><b>Аналитика</b><span>Пән × сынып жылу картасы.</span></div>
+    </div>
+  </div></section>
+
+  <section class="slide" aria-label="6"><div>
+    <h2 class="h in">Платформа: екі бөлік, бес рөл</h2>
+    <div class="cards in">
+      <div class="c"><b>Ашық портал</b><span>Күнтізбе · тіркелу · нәтиже · жетістіктер залы · мұғалімдерге · сертификатты тексеру</span></div>
+      <div class="c"><b>Басқару панелі</b><span>Дашборд · іс-шара конструкторы · балл және сертификат · оқушы траекториясы · есеп · хабарландыру</span></div>
+      <div class="c"><b>Рөлдер</b><span>Ғылыми істер жөніндегі орынбасар · жетекші мұғалім · қазы · оқушы · ата-ана</span></div>
+    </div>
+  </div></section>
+
+  <section class="slide" aria-label="7"><div style="text-align:center">
+    <div class="eyebrow in">Тірі демо</div>
+    <h2 class="h in" style="margin-top:2vh">Көрейік</h2>
+    <div class="in" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-primary" href="portal.html" target="_blank" rel="noopener" style="font-size:1.1rem;min-height:60px;padding:16px 30px">1 · Портал</a>
+      <a class="btn btn-ghost" href="admin.html#scores" target="_blank" rel="noopener" style="font-size:1.1rem;min-height:60px;padding:16px 30px">2 · Балл → сертификат</a>
+      <a class="btn btn-ghost" href="admin.html#dash" target="_blank" rel="noopener" style="font-size:1.1rem;min-height:60px;padding:16px 30px">3 · Дашборд</a>
+    </div>
+  </div></section>
+
+  <section class="slide" aria-label="8"><div>
+    <h2 class="h in">Кім не ұтады?</h2>
+    <div class="cards in">
+      <div class="c"><b>Басшылық</b><span>Толық әрі жедел көрініс, деректерге сүйенген шешім.</span></div>
+      <div class="c"><b>Мұғалім</b><span>Қағаз азаяды, оқушымен жұмысқа уақыт көбейеді.</span></div>
+      <div class="c"><b>Оқушы</b><span>Мүмкіндік бір жерде, жетістік портфолиосы.</span></div>
+      <div class="c"><b>Ата-ана</b><span>Ашық ақпарат, уақытылы хабарландыру.</span></div>
+    </div>
+  </div></section>
+
+  <section class="slide" aria-label="9"><div>
+    <h2 class="h in">Таратуға лайықты: кез келген мектепке — үш қадам</h2>
+    <div class="cards in">
+      <div class="c"><div class="k">1</div><b>Профильді баптау</b><span>Атауы, пәндер, сыныптар, мұғалімдер.</span></div>
+      <div class="c"><div class="k">2</div><b>Жылдық жоспар</b><span>Олимпиада мен байқаулар күнтізбесі.</span></div>
+      <div class="c"><div class="k">3</div><b>Қолдану</b><span>Тіркелу, балл, сертификат, есеп — бірден.</span></div>
+    </div>
+  </div></section>
+
+  <section class="slide" aria-label="10"><div style="display:grid;grid-template-columns:1fr auto;gap:5vw;align-items:center">
+    <div>
+      <h2 class="big in" style="font-size:clamp(2.4rem,5vw,5.4rem)">Шамшырақ —<br><span class="glow">жол көрсететін жарық</span></h2>
+      <p class="sub in" style="margin-top:4vh">Дарынды оқушыға — бағыт, мұғалімге — уақыт, басшыға — анық карта.</p>
+      <p class="in" style="margin-top:4vh;font-size:clamp(1.1rem,1.5vw,1.6rem)"><b>Рақмет! Сұрақтарыңызды QR арқылы қалдырыңыз.</b></p>
+    </div>
+    <div class="qrbox in" id="qr" role="img" aria-label="Сайтқа апаратын QR код"></div>
+  </div></section>
+</main>
+
+<div class="hud">
+  <button class="navbtn" id="prev" aria-label="Алдыңғы слайд">←</button>
+  <span id="count">1 / 10</span>
+  <div class="prog"><i id="bar" style="width:10%"></i></div>
+  <button class="timer" id="timer" title="Таймер: бастау/тоқтату (T)">7:00</button>
+  <button class="navbtn" id="next" aria-label="Келесі слайд">→</button>
+</div>
+
+<script src="assets/vendor/qrcode.js"></script>
+<script src="assets/js/store.js"></script>
+<script>
+  const slides = [...document.querySelectorAll('.slide')]; let i = 0;
+  const m = location.hash.match(/^#(\d+)$/); if (m) i = Math.min(slides.length - 1, Math.max(0, m[1] - 1));
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length;
+    document.getElementById('bar').style.width = ((i + 1) / slides.length * 100) + '%';
+    history.replaceState(null, '', '#' + (i + 1));
+    if (!started && i > 0) toggleTimer();
+  }
+  let left = 420, started = false, h = null;
+  const tEl = document.getElementById('timer');
+  function render() { const a = Math.abs(left); tEl.textContent = (left < 0 ? '−' : '') + Math.floor(a / 60) + ':' + String(a % 60).padStart(2, '0'); tEl.classList.toggle('warn', left <= 60 && left >= 0); tEl.classList.toggle('over', left < 0); }
+  function toggleTimer() { if (h) { clearInterval(h); h = null; } else { started = true; h = setInterval(() => { left--; render(); }, 1000); } }
+  tEl.addEventListener('click', toggleTimer);
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('next').onclick = () => show(i + 1);
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') show(0); if (e.key === 'End') show(slides.length - 1);
+    if (e.key.toLowerCase() === 't') toggleTimer();
+    if (e.key.toLowerCase() === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+    if (e.key === 'Escape' && !document.fullscreenElement) location.href = './';
+  });
+  let x0 = null; addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+  addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  document.getElementById('qr').innerHTML = SH.qrSVG(SH.baseURL());
+  show(i); render();
+</script>
+</body>
+</html>

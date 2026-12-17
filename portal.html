@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Портал — Шамшырақ · №175 «Жаңа ғасыр» гимназиясы</title>
+<meta name="description" content="Олимпиадалар мен байқаулар күнтізбесі, тіркелу, нәтижелер, жетістіктер залы және сертификатты тексеру.">
+<meta name="theme-color" content="#fbf7ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060d1f'/%3E%3Cpath d='M26 54l3-30h6l3 30z' fill='%23fbf7ef'/%3E%3Ccircle cx='32' cy='18' r='7' fill='%23f5a524'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@1,500&family=Montserrat:wght@600;700;800;900&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .p-hero{background:radial-gradient(900px 400px at 85% 0%,rgb(245 165 36/.18),transparent 60%),var(--paper);padding:var(--s-16) 0 var(--s-10);border-bottom:1px solid var(--line)}
+  .p-hero h1{font-size:var(--fs-1);font-weight:900}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:var(--s-8)}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-family:var(--font-head);font-size:.9rem;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--night-900);color:#fff;border-color:var(--night-900)}
+  .tabpanel{padding:var(--s-10) 0 var(--s-20)}
+  .stat-row{display:flex;flex-wrap:wrap;gap:var(--s-10);margin-top:var(--s-6)}
+  .stat-row b{display:block;font-family:var(--font-head);font-size:2rem;font-weight:900;color:var(--night-800);line-height:1}
+  .stat-row span{font-size:.85rem;color:var(--ink-3);font-weight:600}
+  .win-card{display:flex;gap:16px;align-items:center}
+  .verify-ok{border-left:4px solid var(--teal-600)}
+  .verify-bad{border-left:4px solid var(--rose-600)}
+</style>
+</head>
+<body class="page-light">
+<a class="skip" href="#main">Негізгі мазмұнға өту</a>
+<header class="top light">
+  <div class="container">
+    <a class="brand" href="./" aria-label="Шамшырақ — басты бет">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#10214a"/><path d="M16 34l2-17h4l2 17z" fill="#fbf7ef"/><path d="M17 22h6M16.6 27h6.8" stroke="#10214a" stroke-width="1.6"/><circle cx="20" cy="12" r="4.5" fill="#f5a524"/><path d="M20 12L36 6v12z" fill="#ffc24d" opacity=".35"/></svg>
+      <span>Шамшырақ<small>Оқушы мен мұғалім порталы</small></span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Мәзір</button>
+    <nav class="nav" id="nav" aria-label="Негізгі мәзір">
+      <a href="./">Идея</a>
+      <a href="portal.html" aria-current="page">Портал</a>
+      <a href="admin.html">Басқару панелі</a>
+      <a class="btn btn-dark btn-s" href="#" data-open-reg>Тіркелу</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="p-hero">
+    <div class="container">
+      <span class="eyebrow">№175 «Жаңа ғасыр» гимназиясы</span>
+      <h1>Мүмкіндіктер — бір жерде</h1>
+      <p class="lead">Олимпиадалар, байқаулар, ғылыми жобалар және мұғалімдер байқаулары. Тіркел, дайындал, нәтижеңді көр.</p>
+      <div class="stat-row" id="stats"></div>
+      <div class="tabs" role="tablist" aria-label="Портал бөлімдері">
+        <button role="tab" aria-selected="true" aria-controls="tab-cal" id="t-cal">Күнтізбе</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-res" id="t-res">Нәтижелер</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-hall" id="t-hall">Жетістіктер залы</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-teach" id="t-teach">Мұғалімдерге</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-ver" id="t-ver">Сертификатты тексеру</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- КҮНТІЗБЕ -->
+    <section class="tabpanel" role="tabpanel" id="tab-cal" aria-labelledby="t-cal">
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Түрі бойынша сүзгі" id="f-type">
+          <button aria-pressed="true" data-v="">Барлығы</button>
+          <button aria-pressed="false" data-v="olympiad">Олимпиада</button>
+          <button aria-pressed="false" data-v="contest">Байқау</button>
+          <button aria-pressed="false" data-v="project">Ғылыми жоба</button>
+        </div>
+        <label class="vh" for="f-level">Деңгей</label>
+        <select class="input" id="f-level" style="width:auto;min-width:190px"><option value="">Барлық деңгей</option></select>
+        <label class="vh" for="f-q">Іздеу</label>
+        <input class="input" id="f-q" type="search" placeholder="Пән немесе атау бойынша іздеу" style="flex:1;min-width:220px">
+      </div>
+      <div id="cal-list"></div>
+    </section>
+
+    <!-- НӘТИЖЕЛЕР -->
+    <section class="tabpanel" role="tabpanel" id="tab-res" aria-labelledby="t-res" hidden>
+      <div class="toolbar">
+        <label for="res-ev" style="font-weight:700">Іс-шара:</label>
+        <select class="input" id="res-ev" style="max-width:560px"></select>
+      </div>
+      <div class="table-wrap"><table class="t" id="res-table"></table></div>
+      <p class="muted" style="margin-top:12px;font-size:.88rem">Орын шегі: 85+ балл — I орын, 75+ — II орын, 65+ — III орын. Нәтиже әкімші балл енгізген сәтте жарияланады.</p>
+    </section>
+
+    <!-- ЖЕТІСТІКТЕР ЗАЛЫ -->
+    <section class="tabpanel" role="tabpanel" id="tab-hall" aria-labelledby="t-hall" hidden>
+      <div class="grid g3" id="hall"></div>
+      <h2 style="font-size:var(--fs-2);margin:var(--s-16) 0 var(--s-6)">Жүлдегерлер саны жыл бойынша</h2>
+      <div class="panel"><div class="bars" id="hist"></div></div>
+    </section>
+
+    <!-- МҰҒАЛІМДЕРГЕ -->
+    <section class="tabpanel" role="tabpanel" id="tab-teach" aria-labelledby="t-teach" hidden>
+      <div class="split" style="align-items:start;gap:var(--s-10)">
+        <div>
+          <h2 style="font-size:var(--fs-2)">Мұғалімдер байқаулары</h2>
+          <div id="teach-list"></div>
+        </div>
+        <div class="card">
+          <h3>Жетекші мұғалімдер</h3>
+          <p class="muted">Пәндік дайындық топтарын басқаратын мұғалімдер және олардың оқушыларының жүлделері (демо).</p>
+          <div class="table-wrap"><table class="t" id="mentors"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ТЕКСЕРУ -->
+    <section class="tabpanel" role="tabpanel" id="tab-ver" aria-labelledby="t-ver" hidden>
+      <div class="card" style="max-width:720px">
+        <h2 style="font-size:var(--fs-2)">Сертификаттың түпнұсқалығын тексеру</h2>
+        <p class="muted">Сертификаттағы QR кодты сканерлеңіз немесе кодты енгізіңіз.</p>
+        <form id="ver-form" class="toolbar" style="margin:0">
+          <label class="vh" for="ver-code">Сертификат коды</label>
+          <input class="input" id="ver-code" placeholder="Мысалы: SH-E1-S3-1234" style="flex:1;min-width:240px;text-transform:uppercase">
+          <button class="btn btn-dark" type="submit">Тексеру</button>
+        </form>
+        <div id="ver-out" style="margin-top:var(--s-6)" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog id="reg-dlg" aria-labelledby="reg-title">
+  <form method="dialog" id="reg-form">
+    <div class="dlg-head"><h2 id="reg-title">Іс-шараға тіркелу</h2><button class="x" value="cancel" aria-label="Жабу" formnovalidate>×</button></div>
+    <div class="dlg-body">
+      <div class="form-grid">
+        <div class="field full"><label for="r-ev">Іс-шара</label><select class="input" id="r-ev" required></select></div>
+        <div class="field"><label for="r-name">Оқушының аты-жөні</label><input class="input" id="r-name" required autocomplete="off"></div>
+        <div class="field"><label for="r-cls">Сынып</label><input class="input" id="r-cls" required placeholder="9А"></div>
+        <div class="field full"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" required style="margin-top:5px"> Ата-ананың дербес деректерді өңдеуге келісімі бар екенін растаймын.</label></div>
+      </div>
+      <p class="muted" style="font-size:.85rem;margin:16px 0 0">Демо нұсқа: деректер тек осы браузерде сақталады.</p>
+    </div>
+    <div class="dlg-foot"><button class="btn btn-line" value="cancel" formnovalidate>Болдырмау</button><button class="btn btn-primary" value="ok">Тіркелу</button></div>
+  </form>
+</dialog>
+
+<footer class="foot">
+  <div class="container">
+    <span>© 2026 «Шамшырақ» · №175 «Жаңа ғасыр» гимназиясы</span>
+    <span class="demo-note">Демо нұсқа: оқушылар мен сандар ойдан алынған үлгі</span>
+  </div>
+</footer>
+
+<script src="assets/vendor/qrcode.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/portal.js"></script>
+</body>
+</html>
