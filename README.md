@@ -32,3 +32,9 @@
 ## Кітапханалар
 - supabase-js 2 (MIT), `assets/vendor/supabase.js`
 - qrcode-generator (MIT, Kazuhiko Arase), `assets/vendor/qrcode.js`
+
+## Порталдан грамота алу
+
+Оқушы `portal.html#gramota` бетінде тегі мен атын жазады — мектепішілік кезеңдегі жүлделі орындарының грамотасы бірден шығады (басып шығару / PDF).
+Базаға `supabase/gramota.sql` файлын (schema.sql-ден кейін) SQL Editor-да бір рет орындаңыз: `find_certificates`, `certificate` функциялары.
+Грамота үлгісі: `assets/js/gramota.js`, `assets/css/gramota.css` (директор, орынбасар аттары gramota.js ішінде).

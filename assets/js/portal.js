@@ -128,9 +128,35 @@
   }
   $('#ver-form').addEventListener('submit', e => { e.preventDefault(); verify($('#ver-code').value); });
 
+  // Грамота алу
+  let GR = [];
+  async function findGram(name) {
+    name = name.trim().replace(/\s+/g, ' ');
+    const msg = $('#gram-msg'), out = $('#gram-out'); out.innerHTML = '';
+    if (name.split(' ').length < 2) { msg.innerHTML = '<div class="card verify-bad">Тегіңді де, атыңды да жаз. Мысалы: Аманғали Ерназар.</div>'; return; }
+    msg.innerHTML = '<span class="muted">Ізделуде…</span>';
+    const { data, error } = await sb.rpc('find_certificates', { p_name: name });
+    if (error) { msg.innerHTML = `<div class="card verify-bad">${esc(SH.errText(error))}</div>`; return; }
+    GR = data || [];
+    if (!GR.length) { msg.innerHTML = `<div class="card verify-bad"><b>Грамота табылмады.</b><p style="margin:8px 0 0">«${esc(name)}» атына мектепішілік кезеңде жүлделі орын тіркелмеген. Аты-жөніңді хаттамадағыдай жазып көр немесе сынып жетекшіңе хабарлас.</p></div>`; return; }
+    msg.innerHTML = `<div class="card verify-ok"><b>${esc(GR[0].name)}</b>, құттықтаймыз! Сенің ${GR.length} грамотаң бар.</div>`;
+    out.innerHTML = `<div class="gram-bar no-print"><span class="muted">Басып шығару терезесінде «PDF ретінде сақтау» таңдасаң, файл болып сақталады.</span>
+      <span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" data-gram-print="all">${GR.length > 1 ? 'Барлығын басып шығару / PDF' : 'Басып шығару / PDF'}</button></span></div>
+      <div class="g-wrap">${GR.map(r => GRAM.html(r, SH.baseURL())).join('')}</div>`;
+    GRAM.fit(out);
+  }
+  $('#gram-form').addEventListener('submit', e => { e.preventDefault(); findGram($('#gram-name').value); });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-gram-print]')) return;
+    document.body.classList.add('printing-gram'); window.print();
+  });
+  window.addEventListener('afterprint', () => document.body.classList.remove('printing-gram'));
+  window.addEventListener('resize', () => { if (GR.length) GRAM.fit($('#gram-out')); });
+
   try { await load(); } catch (e) { SH.toast('Деректер жүктелмеді: ' + SH.errText(e), true); }
   stats(); cal(); fillRes(); results(); hall(); teach();
   const m = location.hash.match(/verify=([\w-]+)/);
   if (m) { show('tab-ver'); $('#ver-code').value = m[1]; verify(m[1]); }
   else if (location.hash === '#results') show('tab-res');
+  else if (location.hash === '#gramota') show('tab-gram');
 })();

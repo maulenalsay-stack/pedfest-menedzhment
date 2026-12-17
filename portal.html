@@ -8,9 +8,12 @@
 <meta name="theme-color" content="#fbf7ef">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060d1f'/%3E%3Cpath d='M26 54l3-30h6l3 30z' fill='%23fbf7ef'/%3E%3Ccircle cx='32' cy='18' r='7' fill='%23f5a524'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@1,500&family=Montserrat:wght@600;700;800;900&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,700;1,500&family=Montserrat:wght@600;700;800;900&display=swap&subset=cyrillic-ext" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/gramota.css">
 <style>
+  @media print{body.printing-gram *,body.printing-gram #gram-out,body.printing-gram #gram-out *{visibility:visible!important}body.printing-gram .top,body.printing-gram .p-hero,body.printing-gram .foot,body.printing-gram .skip,body.printing-gram #tab-gram .no-print,body.printing-gram .gram-bar{display:none!important}body.printing-gram .tabpanel{padding:0}body.printing-gram .container{max-width:none;padding:0}}
+  .gram-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:var(--s-8) 0 0}
   .p-hero{background:radial-gradient(900px 400px at 85% 0%,rgb(245 165 36/.18),transparent 60%),var(--paper);padding:var(--s-16) 0 var(--s-10);border-bottom:1px solid var(--line)}
   .p-hero h1{font-size:var(--fs-1);font-weight:900}
   .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:var(--s-8)}
@@ -53,6 +56,7 @@
       <div id="notices"></div>
       <div class="tabs" role="tablist" aria-label="Портал бөлімдері">
         <button role="tab" aria-selected="true" aria-controls="tab-cal" id="t-cal">Күнтізбе</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-gram" id="t-gram">Грамотамды алу</button>
         <button role="tab" aria-selected="false" aria-controls="tab-res" id="t-res">Нәтижелер</button>
         <button role="tab" aria-selected="false" aria-controls="tab-hall" id="t-hall">Жетістіктер залы</button>
         <button role="tab" aria-selected="false" aria-controls="tab-teach" id="t-teach">Мұғалімдерге</button>
@@ -77,6 +81,21 @@
         <input class="input" id="f-q" type="search" placeholder="Пән немесе атау бойынша іздеу" style="flex:1;min-width:220px">
       </div>
       <div id="cal-list"></div>
+    </section>
+
+    <!-- ГРАМОТА АЛУ -->
+    <section class="tabpanel" role="tabpanel" id="tab-gram" aria-labelledby="t-gram" hidden>
+      <div class="card no-print" style="max-width:760px">
+        <h2 style="font-size:var(--fs-2)">Грамотаңды ал</h2>
+        <p class="muted">Тегің мен атыңды хаттамадағыдай жаз. Мысалы: <b>Аманғали Ерназар</b>. Мектепішілік кезеңде жүлделі орын алған болсаң, грамотаң бірден шығады — оны басып шығаруға немесе PDF етіп сақтауға болады.</p>
+        <form id="gram-form" class="toolbar" style="margin:0">
+          <label class="vh" for="gram-name">Тегі және аты</label>
+          <input class="input" id="gram-name" placeholder="Тегі Аты" autocomplete="off" required minlength="5" maxlength="120" style="flex:1;min-width:240px">
+          <button class="btn btn-dark" type="submit">Грамотаны табу</button>
+        </form>
+        <div id="gram-msg" style="margin-top:var(--s-4)" aria-live="polite"></div>
+      </div>
+      <div id="gram-out"></div>
     </section>
 
     <!-- НӘТИЖЕЛЕР -->
@@ -155,6 +174,7 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/util.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/gramota.js"></script>
 <script src="assets/js/portal.js"></script>
 </body>
 </html>

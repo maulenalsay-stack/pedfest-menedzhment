@@ -1,0 +1,63 @@
+/* Грамота — экранда және басып шығаруда (A4 көлденең) */
+@page { size: 297mm 210mm; margin: 0 }
+.g-wrap { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 24px 12px 48px }
+.g-fit { position: relative; box-shadow: 0 18px 50px rgba(16,33,74,.18); border-radius: 4px; overflow: hidden }
+.g-page { width: 297mm; height: 210mm; display: flex; overflow: hidden; position: relative; transform-origin: 0 0;
+  font-family: "Lora", Georgia, serif; color: #10214a; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  background: radial-gradient(120% 90% at 70% 40%, #fffdf8 0%, #fbf5e8 60%, #f3e9d3 100%) }
+.g-page * { box-sizing: border-box }
+
+.g-band { width: 66mm; flex: none; position: relative; background: linear-gradient(180deg, #10214a 0%, #0b1738 100%); color: #fbf7ef;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 12mm 7mm 10mm }
+.g-band::after { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 2.2mm; background: linear-gradient(180deg, #e9c46a, #b8862b, #e9c46a) }
+.g-pattern { position: absolute; inset: 0; opacity: .09; background-size: 30mm 18mm;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='36' viewBox='0 0 120 72'%3E%3Cg fill='none' stroke='%23f5c84b' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M60 31 C52 31 44 22 38 15 C32 8 22 7 18 13 C14 19 19 26 25 25 C30 24 31 18 27 16'/%3E%3Cpath d='M60 31 C68 31 76 22 82 15 C88 8 98 7 102 13 C106 19 101 26 95 25 C90 24 89 18 93 16'/%3E%3C/g%3E%3C/svg%3E") }
+.g-crest { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3mm }
+.g-school { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 12pt; line-height: 1.25 }
+.g-city { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 8pt; line-height: 1.35; color: #c9d2ea; letter-spacing: .04em; text-transform: uppercase }
+.g-medal { position: relative; width: 44mm; height: 44mm; border-radius: 50%; padding: 2.2mm; display: grid; place-items: center; box-shadow: 0 2mm 6mm rgba(0,0,0,.35) }
+.g-ring { width: 100%; height: 100%; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: .6mm dashed rgba(16,33,74,.35) }
+.g-rn { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 34pt; line-height: 1; color: #10214a }
+.g-ol { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 9pt; letter-spacing: .3em; text-transform: uppercase; color: #10214a; margin-top: 1.2mm; padding-left: .3em }
+.g-p1 .g-medal { background: conic-gradient(from 210deg, #f7dc85, #d4a017, #f5c84b, #b8860b, #f7dc85) }
+.g-p1 .g-ring { background: radial-gradient(circle at 35% 30%, #fff3c4, #f2c14e 55%, #d9a21b) }
+.g-p2 .g-medal { background: conic-gradient(from 210deg, #f1f3f6, #9aa4b1, #dfe3e8, #7d8794, #f1f3f6) }
+.g-p2 .g-ring { background: radial-gradient(circle at 35% 30%, #ffffff, #d5dae1 55%, #aab3bf) }
+.g-p3 .g-medal { background: conic-gradient(from 210deg, #f0b98a, #a8622a, #dc9a62, #8c4f1f, #f0b98a) }
+.g-p3 .g-ring { background: radial-gradient(circle at 35% 30%, #ffe0c4, #dc9a62 55%, #b5733a) }
+.g-qrbox { position: relative; text-align: center }
+.g-qr { width: 24mm; height: 24mm; background: #fff; padding: 2mm; border-radius: 2mm; margin: 0 auto }
+.g-qr svg { width: 100%; height: 100%; display: block }
+.g-code { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 7.5pt; letter-spacing: .08em; margin-top: 2mm; color: #f5c84b }
+.g-qcap { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 6.5pt; color: #c9d2ea }
+
+.g-body { flex: 1; position: relative; padding: 17mm 22mm 13mm 20mm; display: flex; flex-direction: column; align-items: center; text-align: center }
+.g-frame { position: absolute; inset: 7mm; border: .5mm solid #c9973a; border-radius: 1mm; pointer-events: none }
+.g-frame::after { content: ""; position: absolute; inset: 1.6mm; border: .25mm solid rgba(16,33,74,.35) }
+.g-orn { color: #c9973a; display: block }
+.g-orn-b { position: absolute; bottom: 3.4mm; left: 50%; transform: translateX(-50%) rotate(180deg); width: 26mm; background: #f9f2e2; padding: 0 2mm }
+.g-eyebrow { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase; color: #8a5a12; margin-bottom: 2mm }
+.g-main { margin: auto 0; display: flex; flex-direction: column; align-items: center; padding-bottom: 4mm }
+.g-title { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 58pt; line-height: 1; letter-spacing: .14em; margin: 0; padding-left: .14em; color: #10214a; text-shadow: 0 .4mm 0 rgba(201,151,58,.35) }
+.g-div { width: 44mm; margin: 3mm 0 2mm }
+.g-aw { font-style: italic; font-weight: 500; font-size: 14pt; color: #5b6478 }
+.g-name { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 34pt; line-height: 1.12; margin-top: 4mm; max-width: 180mm }
+.g-cls { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 12pt; color: #8a5a12; letter-spacing: .06em; margin-top: 2.5mm }
+.g-why { font-size: 15pt; line-height: 1.5; max-width: 170mm; margin: 6mm 0 0; color: #1d2a4d }
+.g-why b { font-weight: 700; color: #10214a }
+.g-sign { width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; padding: 0 2mm }
+.g-s { flex: 1; max-width: 78mm; text-align: left }
+.g-line { border-bottom: .3mm solid #10214a; height: 9mm; position: relative }
+.g-line span { position: absolute; right: 0; bottom: 1mm; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 10pt }
+.g-role { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 7.6pt; color: #5b6478; margin-top: 1.4mm; line-height: 1.3 }
+.g-mo { font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 9pt; color: rgba(16,33,74,.45); width: 22mm; height: 22mm; border: .3mm dashed rgba(16,33,74,.3); border-radius: 50%; display: grid; place-items: center; flex: none }
+.g-date { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 8pt; color: #5b6478; margin-top: 3mm; letter-spacing: .05em }
+
+@media print {
+  body { background: #fff !important }
+  .no-print, header, footer, .site-head, .foot { display: none !important }
+  .g-wrap { padding: 0; gap: 0; display: block }
+  .g-fit { box-shadow: none; border-radius: 0; width: auto !important; height: auto !important; break-after: page; page-break-after: always }
+  .g-fit:last-child { break-after: auto; page-break-after: auto }
+  .g-page { transform: none !important }
+}
