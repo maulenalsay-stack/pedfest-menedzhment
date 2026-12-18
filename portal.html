@@ -5,35 +5,50 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Портал — Шамшырақ · №175 «Жаңа ғасыр» гимназиясы</title>
 <meta name="description" content="Олимпиадалар мен байқаулар күнтізбесі, тіркелу, нәтижелер, жетістіктер залы және сертификатты тексеру.">
-<meta name="theme-color" content="#fbf7ef">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060d1f'/%3E%3Cpath d='M26 54l3-30h6l3 30z' fill='%23fbf7ef'/%3E%3Ccircle cx='32' cy='18' r='7' fill='%23f5a524'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,700;1,500&family=Montserrat:wght@600;700;800;900&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<meta name="theme-color" content="#f1ebdf">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%2317191c'/%3E%3Cpath d='M15 33l2.2-19h5.6L25 33z' fill='%23f1ebdf'/%3E%3Cpath d='M16.3 21.5h7.4l.5 4.5h-8.4z' fill='%23e2432a'/%3E%3Crect x='16' y='8' width='8' height='6' fill='%23ffd27a'/%3E%3Cpath d='M15 8l5-4 5 4z' fill='%23e2432a'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/geologica-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,500&family=Montserrat:wght@600;700;800;900&display=swap&subset=cyrillic-ext" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/gramota.css">
 <style>
   @media print{body.printing-gram *,body.printing-gram #gram-out,body.printing-gram #gram-out *{visibility:visible!important}body.printing-gram .top,body.printing-gram .p-hero,body.printing-gram .foot,body.printing-gram .skip,body.printing-gram #tab-gram .no-print,body.printing-gram .gram-bar{display:none!important}body.printing-gram .tabpanel{padding:0}body.printing-gram .container{max-width:none;padding:0}}
   .gram-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:var(--s-8) 0 0}
-  .p-hero{background:radial-gradient(900px 400px at 85% 0%,rgb(245 165 36/.18),transparent 60%),var(--paper);padding:var(--s-16) 0 var(--s-10);border-bottom:1px solid var(--line)}
-  .p-hero h1{font-size:var(--fs-1);font-weight:900}
-  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:var(--s-8)}
-  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-family:var(--font-head);font-size:.9rem;cursor:pointer}
-  .tabs button[aria-selected="true"]{background:var(--night-900);color:#fff;border-color:var(--night-900)}
+  .p-hero{padding:var(--s-10) 0 0;border-bottom:1px solid var(--ink)}
+  .p-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:var(--s-10);align-items:stretch;margin-top:var(--s-6)}
+  .p-hero h1{font-size:clamp(2.6rem,5.5vw,5.9rem);font-weight:900;letter-spacing:-.065em;line-height:.86;margin:var(--s-4) 0 var(--s-6)}
+  .p-hero h1 .r{color:var(--red)}
+  .p-stage{position:relative;min-height:440px;border-radius:var(--r-xl);overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#e6dcc6,#f6f1e6 60%);border:1px solid var(--ink)}
+  .p-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+  .p-stage .tag{position:absolute;left:16px;top:14px;font-family:var(--font-mono);font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase}
+  .p-stage .tag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px}
+  .p-stage .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgb(23 25 28/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(23 25 28/.06) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(#000,transparent 75%)}
+  .tabs{display:flex;gap:0;flex-wrap:wrap;margin-top:var(--s-10);border-top:1px solid var(--ink)}
+  .tabs button{counter-increment:tab;border:0;border-right:1px solid var(--line);background:none;padding:16px 22px 18px;font-weight:700;font-family:var(--font-head);font-size:.95rem;cursor:pointer;color:var(--ink);position:relative;text-align:left}
+  .tabs{counter-reset:tab}
+  .tabs button::before{content:"0" counter(tab);display:block;font-family:var(--font-mono);font-weight:500;font-size:.7rem;color:var(--ink-3);margin-bottom:4px}
+  .tabs button:hover{background:rgb(23 25 28/.04)}
+  .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  .tabs button[aria-selected="true"]::before{color:var(--red)}
   .tabpanel{padding:var(--s-10) 0 var(--s-20)}
-  .stat-row{display:flex;flex-wrap:wrap;gap:var(--s-10);margin-top:var(--s-6)}
-  .stat-row b{display:block;font-family:var(--font-head);font-size:2rem;font-weight:900;color:var(--night-800);line-height:1}
-  .stat-row span{font-size:.85rem;color:var(--ink-3);font-weight:600}
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:var(--s-8);border-top:1px solid var(--ink)}
+  .stat-row>*{padding:var(--s-4) var(--s-4) 0 0;border-right:1px solid var(--line);margin-right:var(--s-4)}
+  .stat-row>*:last-child{border-right:0}
+  .stat-row b{display:block;font-family:var(--font-head);font-size:clamp(2rem,4vw,3.2rem);font-weight:900;letter-spacing:-.05em;color:var(--ink);line-height:1}
+  .stat-row span{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+  @media (max-width:900px){.p-grid{grid-template-columns:1fr}.p-stage{min-height:340px}.tabs{overflow-x:auto;flex-wrap:nowrap}.tabs button{white-space:nowrap}}
   .win-card{display:flex;gap:16px;align-items:center}
   .verify-ok{border-left:4px solid var(--teal-600)}
   .verify-bad{border-left:4px solid var(--rose-600)}
 </style>
 </head>
-<body class="page-light">
+<body>
 <a class="skip" href="#main">Негізгі мазмұнға өту</a>
-<header class="top light">
+<header class="top">
   <div class="container">
     <a class="brand" href="./" aria-label="Шамшырақ — басты бет">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#10214a"/><path d="M16 34l2-17h4l2 17z" fill="#fbf7ef"/><path d="M17 22h6M16.6 27h6.8" stroke="#10214a" stroke-width="1.6"/><circle cx="20" cy="12" r="4.5" fill="#f5a524"/><path d="M20 12L36 6v12z" fill="#ffc24d" opacity=".35"/></svg>
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#17191c"/><path d="M15 33l2.2-19h5.6L25 33z" fill="#f1ebdf"/><path d="M16.3 21.5h7.4l.5 4.5h-8.4z" fill="#e2432a"/><rect x="16" y="8" width="8" height="6" fill="#ffd27a"/><path d="M15 8l5-4 5 4z" fill="#e2432a"/><path d="M24 11l14-5v10z" fill="#ffd27a" opacity=".45"/></svg>
       <span>Шамшырақ<small>Оқушы мен мұғалім порталы</small></span>
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Мәзір</button>
@@ -49,11 +64,16 @@
 <main id="main">
   <section class="p-hero">
     <div class="container">
-      <span class="eyebrow">№175 «Жаңа ғасыр» гимназиясы</span>
-      <h1>Мүмкіндіктер — бір жерде</h1>
-      <p class="lead">Олимпиадалар, шығармашылық байқаулар, ғылыми жобалар және мұғалімдердің кәсіби байқаулары. Тіркел, дайындал, нәтижеңді көр.</p>
-      <div class="stat-row" id="stats"></div>
-      <div id="notices"></div>
+      <div class="hero-top mono"><span>№175 «Жаңа ғасыр» гимназиясы</span><span>Оқушы · Ата-ана · Мұғалім</span><span>Ашық портал</span></div>
+      <div class="p-grid">
+        <div>
+          <h1>Мүмкіндіктер —<br><span class="r">бір жерде.</span></h1>
+          <p class="lead">Олимпиадалар, шығармашылық байқаулар, ғылыми жобалар және мұғалімдердің кәсіби байқаулары. Тіркел, дайындал, нәтижеңді көр.</p>
+          <div class="stat-row" id="stats"></div>
+          <div id="notices"></div>
+        </div>
+        <div class="p-stage" aria-hidden="true"><div class="grid-bg"></div><canvas id="portal-3d"></canvas><span class="tag">Жеңімпаздар тұғыры</span></div>
+      </div>
       <div class="tabs" role="tablist" aria-label="Портал бөлімдері">
         <button role="tab" aria-selected="true" aria-controls="tab-cal" id="t-cal">Күнтізбе</button>
         <button role="tab" aria-selected="false" aria-controls="tab-gram" id="t-gram">Грамотамды алу</button>
@@ -176,5 +196,6 @@
 <script src="assets/js/site.js"></script>
 <script src="assets/js/gramota.js"></script>
 <script src="assets/js/portal.js"></script>
+<script type="module" src="assets/js/3d/portal.js"></script>
 </body>
 </html>

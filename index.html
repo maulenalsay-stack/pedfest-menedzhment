@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Шамшырақ — гимназияның ғылыми-әдістемелік жұмысын басқару платформасы</title>
-<meta name="description" content="«Шамшырақ» — №175 «Жаңа ғасыр» гимназиясында олимпиада, байқау, ғылыми жоба және мұғалімдер байқауларын бір терезеден басқаруға арналған цифрлық платформа идеясы.">
+<meta name="description" content="«Шамшырақ» — №175 «Жаңа ғасыр» гимназиясында олимпиада, байқау, ғылыми жоба және мұғалімдер байқауларын бір терезеден басқаратын цифрлық платформа.">
 <meta property="og:title" content="Шамшырақ — ғылыми-әдістемелік жұмысты басқарудың цифрлық платформасы">
 <meta property="og:description" content="Педагогикалық идеялар фестивалі · «Білім беру жүйесіндегі менеджмент» бағыты">
-<meta name="theme-color" content="#060d1f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060d1f'/%3E%3Cpath d='M26 54l3-30h6l3 30z' fill='%23fbf7ef'/%3E%3Ccircle cx='32' cy='18' r='7' fill='%23f5a524'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@1,500&family=Montserrat:wght@600;700;800;900&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<meta name="theme-color" content="#f1ebdf">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%2317191c'/%3E%3Cpath d='M15 33l2.2-19h5.6L25 33z' fill='%23f1ebdf'/%3E%3Cpath d='M16.3 21.5h7.4l.5 4.5h-8.4z' fill='%23e2432a'/%3E%3Crect x='16' y='8' width='8' height='6' fill='%23ffd27a'/%3E%3Cpath d='M15 8l5-4 5 4z' fill='%23e2432a'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/geologica-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="modulepreload" href="assets/js/3d/hero.js">
 </head>
 <body>
 <a class="skip" href="#main">Негізгі мазмұнға өту</a>
@@ -19,7 +19,7 @@
 <header class="top">
   <div class="container">
     <a class="brand" href="./" aria-label="Шамшырақ — басты бет">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#10214a"/><path d="M16 34l2-17h4l2 17z" fill="#fbf7ef"/><path d="M17 22h6M16.6 27h6.8" stroke="#10214a" stroke-width="1.6"/><circle cx="20" cy="12" r="4.5" fill="#f5a524"/><path d="M20 12L36 6v12z" fill="#ffc24d" opacity=".35"/></svg>
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#17191c"/><path d="M15 33l2.2-19h5.6L25 33z" fill="#f1ebdf"/><path d="M16.3 21.5h7.4l.5 4.5h-8.4z" fill="#e2432a"/><rect x="16" y="8" width="8" height="6" fill="#ffd27a"/><path d="M15 8l5-4 5 4z" fill="#e2432a"/><path d="M24 11l14-5v10z" fill="#ffd27a" opacity=".45"/></svg>
       <span>Шамшырақ<small>№175 «Жаңа ғасыр» гимназиясы</small></span>
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Мәзір</button>
@@ -30,122 +30,104 @@
       <a href="#platform">Платформа</a>
       <a href="#scale">Тарату</a>
       <a href="portal.html">Портал</a>
-      <a href="admin.html">Басқару панелі</a>
-      <a class="btn btn-primary btn-s" href="stage.html">Сахна режимі</a>
+      <a href="admin.html">Басқару</a>
+      <a class="btn btn-dark btn-s" href="stage.html">Презентация ↗</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<!-- HERO -->
+<!-- HERO: постер -->
 <section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <span class="eyebrow">Педагогикалық идеялар фестивалі · Білім беру жүйесіндегі менеджмент</span>
-      <h1><span class="glow">Шамшырақ</span></h1>
-      <p class="lead">Гимназияның ғылыми-әдістемелік жұмысын <b style="color:#fff">бір терезеден</b> басқаратын цифрлық платформа: олимпиадаға дайындық, мектепішілік олимпиадалар, оқушылар мен мұғалімдер байқаулары, ғылыми жобалар және оларды талдау бір жүйеде.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="portal.html">Платформаны ашу
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="admin.html">Басқару панелін көру</a>
+  <div class="container">
+    <div class="hero-top mono">
+      <span>Педагогикалық идеялар фестивалі</span>
+      <span>Бағыт: білім беру жүйесіндегі менеджмент</span>
+      <span>Алматы · 2026</span>
+    </div>
+    <h1>Шамшы<span class="r">рақ</span></h1>
+    <div class="viewport" aria-label="3D көрініс: теңіз жағасындағы маяк, айналасында олимпиада, байқау, ғылыми жоба және мұғалім бағыттарының белгілері" role="img">
+      <div class="stars"></div><div class="sun"></div>
+      <canvas id="hero-3d"></canvas>
+      <div class="orbit-l" data-orbit="olymp"><span>Олимпиада</span></div>
+      <div class="orbit-l" data-orbit="contest"><span>Байқау</span></div>
+      <div class="orbit-l" data-orbit="project"><span>Ғылыми жоба</span></div>
+      <div class="orbit-l" data-orbit="teacher"><span>Мұғалім</span></div>
+      <div class="cap"><span>Шамшырақ — қараңғыда жол көрсететін жарық</span><span>↓ Айналдырып көріңіз</span></div>
+    </div>
+    <div class="hero-row">
+      <div>
+        <p class="lead">Гимназияның ғылыми-әдістемелік жұмысын <b>бір терезеден</b> басқаратын цифрлық платформа: олимпиада, байқау, ғылыми жоба, мұғалімдер байқауы және олардың талдауы бір жүйеде.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="portal.html">Порталды ашу <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="admin.html">Басқару панелі</a>
+        </div>
       </div>
       <div class="hero-meta">
         <div><b>Эркинова Шахноза Нодирқызы</b>Директордың ғылыми ісі жөніндегі орынбасары</div>
         <div><b>№175 «Жаңа ғасыр» гимназиясы</b>Алматы қ., Әуезов ауданы</div>
       </div>
     </div>
-    <div class="beacon" aria-hidden="true">
-      <svg viewBox="0 0 520 520">
-        <defs>
-          <linearGradient id="beamG" x1="0" x2="1"><stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/><stop offset="1" stop-color="#ffc24d" stop-opacity="0"/></linearGradient>
-          <radialGradient id="halo"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset=".35" stop-color="#f5a524" stop-opacity=".35"/><stop offset="1" stop-color="#f5a524" stop-opacity="0"/></radialGradient>
-          <linearGradient id="tower" x1="0" x2="1"><stop offset="0" stop-color="#fbf7ef"/><stop offset="1" stop-color="#c9c2b3"/></linearGradient>
-          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10214a"/><stop offset="1" stop-color="#060d1f"/></linearGradient>
-        </defs>
-        <g fill="#fff">
-          <circle class="star" cx="60" cy="70" r="2"/><circle class="star" cx="140" cy="40" r="1.5" style="animation-delay:1s"/><circle class="star" cx="420" cy="60" r="2" style="animation-delay:2s"/>
-          <circle class="star" cx="470" cy="150" r="1.5" style="animation-delay:.5s"/><circle class="star" cx="90" cy="180" r="1.5" style="animation-delay:1.6s"/><circle class="star" cx="360" cy="30" r="1.2" style="animation-delay:2.6s"/>
-        </g>
-        <g class="beam"><path d="M260 196 L560 120 L560 272 Z" fill="url(#beamG)"/><path d="M260 196 L-40 120 L-40 272 Z" fill="url(#beamG)" opacity=".55"/></g>
-        <circle class="pulse" cx="260" cy="196" r="110" fill="url(#halo)"/>
-        <!-- Мұнара -->
-        <path d="M222 440 L238 232 H282 L298 440 Z" fill="url(#tower)"/>
-        <path d="M232 300 H288 L291 340 H229 Z M227 370 H293 L296 410 H224 Z" fill="#f5a524"/>
-        <rect x="228" y="222" width="64" height="12" rx="3" fill="#28427f"/>
-        <rect x="238" y="176" width="44" height="46" rx="6" fill="#0a1630" stroke="#28427f" stroke-width="3"/>
-        <circle cx="260" cy="199" r="13" fill="#ffd98a"/>
-        <path d="M232 176 L260 150 L288 176 Z" fill="#28427f"/>
-        <rect x="256" y="138" width="8" height="14" rx="3" fill="#28427f"/>
-        <!-- Жағалау -->
-        <path d="M0 470 C120 430 200 440 260 438 C330 436 420 420 520 450 V520 H0 Z" fill="url(#sea)"/>
-        <path d="M0 488 C140 470 260 476 520 470" stroke="#28427f" stroke-width="2" fill="none" opacity=".7"/>
-        <!-- Платформа модульдері: жарық түсетін нүктелер -->
-        <g font-family="Montserrat,sans-serif" font-size="13" font-weight="700" fill="#e7ecf8">
-          <g transform="translate(400 120)"><circle r="5" fill="#ffc24d"/><text x="12" y="4">Олимпиада</text></g>
-          <g transform="translate(70 150)"><circle r="5" fill="#ffc24d"/><text x="-8" y="-12" text-anchor="middle">Байқау</text></g>
-          <g transform="translate(440 300)"><circle r="5" fill="#ffc24d"/><text x="-12" y="22" text-anchor="middle">Ғылыми жоба</text></g>
-          <g transform="translate(64 300)"><circle r="5" fill="#ffc24d"/><text x="12" y="22">Мұғалім</text></g>
-        </g>
-      </svg>
-    </div>
   </div>
+  <div class="container"><div class="stats" id="stats" style="margin-top:var(--s-10)">
+    <div><b data-k="ev">—</b><span>іс-шара базада</span></div>
+    <div><b data-k="part">—</b><span>қатысушы</span></div>
+    <div><b data-k="win">—</b><span>жүлделі орын</span></div>
+    <div><b data-k="open" class="red">—</b><span>тіркелу ашық</span></div>
+  </div></div>
+  <div class="ticker" aria-hidden="true" style="margin-top:var(--s-16)"><div class="run" id="ticker">
+    <span>Республикалық пән олимпиадасы</span><span>«Зерде» ғылыми жобалары</span><span>«Алтын сақа»</span><span>Қаржылық сауаттылық</span><span>«Ақберен» өнер байқауы</span><span>Мұғалімдер байқаулары</span>
+    <span>Республикалық пән олимпиадасы</span><span>«Зерде» ғылыми жобалары</span><span>«Алтын сақа»</span><span>Қаржылық сауаттылық</span><span>«Ақберен» өнер байқауы</span><span>Мұғалімдер байқаулары</span>
+  </div></div>
 </section>
 
-<!-- МӘСЕЛЕ -->
+<!-- 01 МӘСЕЛЕ -->
 <section class="section" id="problem">
   <div class="container">
+    <div class="sec-no reveal"><i><b>01</b> / Мәселе</i><h2>Ғылыми жұмыс көп. Бірақ ол бір жерде емес.</h2></div>
     <div class="split" style="align-items:start">
+      <p class="quote reveal">Олимпиадаға бір күн қалды. Тізім — бір мұғалімнің Excel-інде, нәтиже — WhatsApp-та, хаттама — қағазда…</p>
+      <div class="rows reveal">
+        <div><span class="n">01</span><h3>Ақпарат шашыраңқы</h3><p>Олимпиада, байқау, ғылыми жоба, мұғалімдер байқауы әртүрлі кестелер мен чаттарда жүреді.</p></div>
+        <div><span class="n">02</span><h3>Уақыт қағазға кетеді</h3><p>Хаттама, сертификат, тоқсандық және жылдық есеп қолмен толтырылады, бір дерек бірнеше рет енгізіледі.</p></div>
+        <div><span class="n">03</span><h3>Оқушының жолы көрінбейді</h3><p>5-сыныптан 11-сыныпқа дейін кім қандай нәтижеге жетті, кім дайындады — бір бетте жоқ.</p></div>
+        <div><span class="n">04</span><h3>Шешім — болжаммен</h3><p>Қай пәнде резерв әлсіз, қай мұғалімге қолдау керек — оны жедел көрсететін құрал жоқ.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 ИДЕЯ -->
+<section class="section dark" id="idea" data-scroll>
+  <div class="container">
+    <div class="sec-no reveal"><i><b>02</b> / Идея</i><h2 style="max-width:none">Шашыраған парақтан — бір терезеге</h2></div>
+    <div class="idea-wrap">
       <div class="reveal">
-        <span class="eyebrow">Мәселе</span>
-        <h2 style="font-size:var(--fs-1)">Ғылыми жұмыс көп. Бірақ ол бір жерде емес.</h2>
-        <p class="quote" style="margin-top:var(--s-8)">«Олимпиадаға бір күн қалды. Тізім — бір мұғалімнің Excel-інде, нәтиже — WhatsApp-та, хаттама — қағазда…»</p>
+        <p class="big-words"><span>Бір терезе.</span><span>Бір дерек.</span><span>Бір жүйе.</span></p>
+        <p class="lead">Шамшырақ — қараңғыда кемеге жол көрсететін жарық. Платформа да дарынды оқушы мен ізденімпаз мұғалімге жол көрсетеді, ал басшыға бүкіл ғылыми-әдістемелік жұмыстың анық картасын береді.</p>
+        <ul class="checks">
+          <li>Дерек бір рет енгізіледі — рейтинг, хаттама, сертификат, есеп өзі жасалады.</li>
+          <li>Оқушы, ата-ана, мұғалім, қазы, әкімшілік — бір кеңістікте, әрқайсысы өз рөлімен.</li>
+          <li>Басшы шешімді нақты деректер мен көрнекі талдауға сүйеніп қабылдайды.</li>
+        </ul>
       </div>
-      <div class="grid reveal" style="gap:var(--s-6)">
-        <div class="pain"><span class="n">1</span><div><h3 style="font-size:1.15rem">Ақпарат шашыраңқы</h3><p class="muted">Олимпиада, байқау, ғылыми жоба, мұғалімдер байқауы әртүрлі кестелер мен чаттарда жүреді.</p></div></div>
-        <div class="pain"><span class="n">2</span><div><h3 style="font-size:1.15rem">Уақыт қағазға кетеді</h3><p class="muted">Хаттама, сертификат, тоқсандық және жылдық есептер қолмен толтырылады, бір дерек бірнеше рет енгізіледі.</p></div></div>
-        <div class="pain"><span class="n">3</span><div><h3 style="font-size:1.15rem">Дарынды оқушының жолы көрінбейді</h3><p class="muted">5-сыныптан 11-сыныпқа дейін қай оқушы қандай нәтижеге жетті, кім дайындады — бір бетте жоқ.</p></div></div>
-        <div class="pain"><span class="n">4</span><div><h3 style="font-size:1.15rem">Шешім деректен емес, болжамнан</h3><p class="muted">Қай пәнде резерв әлсіз, қай мұғалімге қолдау керек — оны жедел көрсететін құрал жоқ.</p></div></div>
+      <div class="idea-3d reveal" role="img" aria-label="3D көрініс: бетті айналдырғанда шашыраған парақтар бір экранға жиналады">
+        <canvas id="idea-3d"></canvas>
+        <span class="tag"><b>●</b> Бетті төмен айналдырыңыз — парақтар бір экранға жиналады</span>
       </div>
+    </div>
+    <div class="grid g3 reveal" style="margin-top:var(--s-16)">
+      <div class="card"><div class="mono" style="color:#a9bcc1">Нақты дерек · базадан</div><div class="bars" id="mini-bars" style="margin-top:var(--s-5)"></div></div>
+      <div class="card"><div class="num red" data-k="first">—</div><p style="margin-top:10px">бірінші орын барлық деңгейде</p></div>
+      <div class="card"><div class="num" style="color:#f1ebdf" data-k="parts">—</div><p style="margin-top:10px">нәтиже жазбасы хаттамалардан енгізілді</p></div>
     </div>
   </div>
 </section>
 
-<!-- ИДЕЯ -->
-<section class="section dark" id="idea">
-  <div class="container split">
-    <div class="reveal">
-      <span class="eyebrow">Идея</span>
-      <h2 style="font-size:var(--fs-1)">Бір терезе. Бір дерек. Бір жүйе.</h2>
-      <p class="lead">Шамшырақ — қараңғыда кемеге жол көрсететін жарық. Біздің платформа да дарынды оқушы мен ізденімпаз мұғалімге жол көрсетеді, ал басшыға бүкіл ғылыми-әдістемелік жұмыстың анық картасын береді.</p>
-      <ul class="checks">
-        <li>Дерек бір рет енгізіледі — рейтинг, хаттама, сертификат, есеп өзі жасалады.</li>
-        <li>Оқушы, ата-ана, мұғалім, қазы, әкімшілік — бір кеңістікте, әрқайсысы өз рөлімен.</li>
-        <li>Басшы шешімді нақты деректер мен көрнекі талдауға сүйеніп қабылдайды.</li>
-      </ul>
-    </div>
-    <div class="frame reveal" aria-label="Басқару панелінің көрінісі">
-      <div class="frame-bar"><i></i><i></i><i></i></div>
-      <div class="frame-body" style="padding:22px;color:var(--ink)">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><b style="font-family:var(--font-head)">Басқару орталығы</b><span class="pill reg">Нақты дерек</span></div>
-        <div class="grid g3" style="gap:10px">
-          <div class="kpi" style="padding:14px"><div class="l">Іс-шаралар</div><div class="v" style="font-size:1.7rem" data-k="ev">—</div></div>
-          <div class="kpi" style="padding:14px"><div class="l">Қатысушылар</div><div class="v" style="font-size:1.7rem" data-k="part">—</div></div>
-          <div class="kpi" style="padding:14px"><div class="l">Жүлдегерлер</div><div class="v" style="font-size:1.7rem" data-k="win">—</div></div>
-        </div>
-        <div class="bars" style="margin-top:16px" id="mini-bars"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- МОДЕЛЬ: менеджмент циклі -->
+<!-- 03 МОДЕЛЬ -->
 <section class="section dark" id="model" style="padding-top:0">
   <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Басқару моделі</span>
-      <h2>Менеджменттің толық циклі — бір платформада</h2>
-      <p class="lead">Платформа ғылыми істер жөніндегі орынбасардың жұмысын бес кезеңді басқару циклі ретінде құрайды.</p>
-    </div>
+    <div class="sec-no reveal"><i><b>03</b> / Басқару моделі</i><h2>Менеджменттің толық циклі — бір платформада</h2></div>
     <ol class="cycle reveal">
       <li><h3>Жоспарлау</h3><p>Жылдық олимпиада, байқау және ғылыми жобалар күнтізбесі. Жауапты мұғалімдер бекітіледі.</p></li>
       <li><h3>Ұйымдастыру</h3><p>Онлайн тіркелу, дайындық топтары, қазылар, хабарландырулар.</p></li>
@@ -156,35 +138,28 @@
   </div>
 </section>
 
-<!-- ПЛАТФОРМА -->
+<!-- 04 ПЛАТФОРМА -->
 <section class="section" id="platform">
   <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Платформа</span>
-      <h2>Ашық портал және басқару панелі</h2>
-      <p class="lead">Ашық бөлімді оқушы, ата-ана және мұғалім пайдаланады. Басқару панелі — ғылыми істер жөніндегі орынбасардың жұмыс орны.</p>
-    </div>
-    <h3 class="reveal" style="font-size:var(--fs-2);margin-bottom:var(--s-6)">Ашық портал</h3>
+    <div class="sec-no reveal"><i><b>04</b> / Платформа</i><h2>Ашық портал және басқару панелі</h2></div>
     <div class="grid g3 reveal">
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div><h3>Олимпиада күнтізбесі</h3><p class="muted">Мектепішілік, аудандық, қалалық, республикалық кезеңдер. Сүзгі және бір батырмамен тіркелу.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2.5zM8 7h7M8 11h5"/></svg></div><h3>Дайындық бөлімі</h3><p class="muted">Пәндік дайындық топтары, жетекші мұғалім, кесте мен материалдар.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><h3>Нәтижелер мен рейтинг</h3><p class="muted">Мектепішілік олимпиада нәтижесі балл енгізілген сәтте жарияланады.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.2L7 22l5-3 5 3-1.2-8.8"/></svg></div><h3>Жетістіктер залы</h3><p class="muted">Жүлдегерлер, дипломдар және жыл сайынғы жетістіктер статистикасы.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Мұғалімдерге</h3><p class="muted">Мұғалімдер байқаулары, әдістемелік апталықтар, тәжірибе алмасу.</p></article>
-      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></svg></div><h3>Ғылыми жобалар</h3><p class="muted">«Зерде» және ҒЖК жобаларына өтінім, жетекші бекіту, кезеңдерді бақылау.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="3" y="4" width="18" height="17"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div><h3>Олимпиада күнтізбесі</h3><p class="muted">Мектепішілік, аудандық, қалалық, республикалық кезеңдер. Сүзгі және бір батырмамен тіркелу.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><h3>Нәтиже және грамота</h3><p class="muted">Хаттама енгізілген сәтте нәтиже жарияланады, оқушы грамотасын өзі алады.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.2L7 22l5-3 5 3-1.2-8.8"/></svg></div><h3>Жетістіктер залы</h3><p class="muted">Жүлдегерлер, дипломдар және жыл сайынғы жетістіктер статистикасы.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Мұғалімдерге</h3><p class="muted">Мұғалімдер байқаулары, жетекшілер рейтингі, тәжірибе алмасу.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></svg></div><h3>Ғылыми жобалар</h3><p class="muted">«Зерде» және ҒЖК жобалары: секциялар, кезеңдер, жетекшілер.</p></article>
+      <article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 17h7M17.5 14v7"/></svg></div><h3>QR-сертификат</h3><p class="muted">Әр марапаттың түпнұсқалығын QR код арқылы кез келген адам тексере алады.</p></article>
     </div>
 
-    <div class="split" style="margin-top:var(--s-24)">
+    <div class="split" style="margin-top:var(--s-24);align-items:start">
       <div class="reveal">
-        <h3 style="font-size:var(--fs-2)">Басқару панелі</h3>
-        <p class="lead">Ғылыми істер жөніндегі орынбасардың «басқару орталығы».</p>
+        <h3 style="font-size:var(--fs-2);font-weight:900;letter-spacing:-.05em">Басқару панелі — орынбасардың жұмыс орны</h3>
         <ul class="checks">
           <li><span><b>Іс-шара конструкторы</b> — олимпиаданы немесе байқауды бірнеше минутта құру.</span></li>
-          <li><span><b>Балл енгізу</b> → автоматты рейтинг, хаттама және QR арқылы тексерілетін сертификат.</span></li>
-          <li><span><b>Аналитика дашборды</b> — пән, сынып, жыл бойынша нәтижелер мен күшті/әлсіз аймақтар.</span></li>
+          <li><span><b>Хаттамадан импорт</b> — Word/Excel кестесін көшіріп қою жеткілікті.</span></li>
+          <li><span><b>Аналитика дашборды</b> — пән, сынып, жыл бойынша күшті және әлсіз аймақтар.</span></li>
           <li><span><b>Оқушының жеке траекториясы</b> — дарынды оқушының бүкіл жолы бір бетте.</span></li>
           <li><span><b>Бір батырмамен есеп</b> — тоқсандық және жылдық есепке дайын кесте.</span></li>
-          <li><span><b>Хабарландыру</b> — оқушыға, ата-анаға, жетекшіге уақытылы ескерту.</span></li>
         </ul>
         <a class="btn btn-dark" href="admin.html" style="margin-top:var(--s-8)">Басқару панелін ашу</a>
       </div>
@@ -192,15 +167,15 @@
         <span class="eyebrow">Рөлдер</span>
         <div class="roles" style="margin:var(--s-4) 0 var(--s-8)">
           <span class="chip"><span class="dot"></span>Ғылыми істер жөніндегі орынбасар</span>
-          <span class="chip"><span class="dot" style="background:var(--sky-600)"></span>Жетекші мұғалім</span>
-          <span class="chip"><span class="dot" style="background:var(--teal-600)"></span>Қазы</span>
-          <span class="chip"><span class="dot" style="background:#7c3aed"></span>Оқушы</span>
-          <span class="chip"><span class="dot" style="background:var(--rose-600)"></span>Ата-ана</span>
+          <span class="chip"><span class="dot" style="background:var(--sea)"></span>Жетекші мұғалім</span>
+          <span class="chip"><span class="dot" style="background:var(--teal)"></span>Қазы</span>
+          <span class="chip"><span class="dot" style="background:var(--brass)"></span>Оқушы</span>
+          <span class="chip"><span class="dot" style="background:var(--ink)"></span>Ата-ана</span>
         </div>
         <div class="grid g2">
-          <div class="card"><div class="num">1</div><p style="margin-top:8px"><b>рет</b> енгізілген дерек барлық есепке түседі</p></div>
+          <div class="card"><div class="num red">1</div><p style="margin-top:8px"><b>рет</b> енгізілген дерек барлық есепке түседі</p></div>
           <div class="card"><div class="num">5</div><p style="margin-top:8px"><b>рөл</b> бір кеңістікте жұмыс істейді</p></div>
-          <div class="card"><div class="num">4</div><p style="margin-top:8px"><b>деңгей</b>: мектепішілік → республикалық</p></div>
+          <div class="card"><div class="num">6</div><p style="margin-top:8px"><b>деңгей</b>: мектепішілік → халықаралық</p></div>
           <div class="card"><div class="num">24/7</div><p style="margin-top:8px">ата-ана мен оқушыға <b>ашық</b> ақпарат</p></div>
         </div>
       </div>
@@ -208,34 +183,27 @@
   </div>
 </section>
 
-<!-- КҮТІЛЕТІН НӘТИЖЕ -->
+<!-- 05 НӘТИЖЕ -->
 <section class="section alt" id="results">
   <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Күтілетін нәтиже</span>
-      <h2>Кім не ұтады?</h2>
-    </div>
-    <div class="grid g4 reveal">
-      <div class="card"><h3>Басшылық</h3><p class="muted">Ғылыми-әдістемелік жұмыстың толық әрі жедел көрінісі, деректерге сүйенген шешім.</p></div>
-      <div class="card"><h3>Мұғалім</h3><p class="muted">Қағаз жұмысы азаяды, оқушымен жұмысқа уақыт көбейеді, жетістігі көрінеді.</p></div>
-      <div class="card"><h3>Оқушы</h3><p class="muted">Мүмкіндіктер бір жерде, өз жетістіктерінің жолы мен портфолиосы бар.</p></div>
-      <div class="card"><h3>Ата-ана</h3><p class="muted">Баланың қатысуы мен нәтижесі ашық, хабарландыру уақытында келеді.</p></div>
+    <div class="sec-no reveal"><i><b>05</b> / Күтілетін нәтиже</i><h2>Кім не ұтады?</h2></div>
+    <div class="rows reveal">
+      <div><span class="n">→</span><h3>Басшылық</h3><p>Ғылыми-әдістемелік жұмыстың толық әрі жедел көрінісі, деректерге сүйенген шешім.</p></div>
+      <div><span class="n">→</span><h3>Мұғалім</h3><p>Қағаз жұмысы азаяды, оқушымен жұмысқа уақыт көбейеді, жетістігі көрінеді.</p></div>
+      <div><span class="n">→</span><h3>Оқушы</h3><p>Мүмкіндіктер бір жерде, өз жетістіктерінің жолы мен портфолиосы бар.</p></div>
+      <div><span class="n">→</span><h3>Ата-ана</h3><p>Баланың қатысуы мен нәтижесі ашық, хабарландыру уақытында келеді.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ТАРАТУ -->
+<!-- 06 ТАРАТУ -->
 <section class="section" id="scale">
-  <div class="container split">
-    <div class="reveal">
-      <span class="eyebrow">Таратуға лайықтылығы</span>
-      <h2 style="font-size:var(--fs-1)">Кез келген мектепке — үш қадаммен</h2>
-      <p class="lead">Платформа бір гимназияға арналып жасалған жоқ. Ол — кез келген білім беру ұйымы өзіне бейімдей алатын дайын басқару моделі.</p>
-    </div>
-    <div class="grid reveal" style="gap:var(--s-5)">
-      <div class="pain"><span class="n">1</span><div><h3 style="font-size:1.15rem">Мектеп профилін баптау</h3><p class="muted">Атауы, логотипі, пәндері, сыныптары, мұғалімдері енгізіледі.</p></div></div>
-      <div class="pain"><span class="n">2</span><div><h3 style="font-size:1.15rem">Жылдық жоспарды жүктеу</h3><p class="muted">Олимпиада, байқау және жобалар күнтізбесі бір рет құрылады.</p></div></div>
-      <div class="pain"><span class="n">3</span><div><h3 style="font-size:1.15rem">Қолдануды бастау</h3><p class="muted">Тіркелу, балл енгізу, сертификат және есеп бірден жұмыс істейді.</p></div></div>
+  <div class="container">
+    <div class="sec-no reveal"><i><b>06</b> / Таратуға лайықтылығы</i><h2>Кез келген мектепке — үш қадаммен</h2></div>
+    <div class="grid g3 reveal">
+      <div class="card"><div class="num">1</div><h3 style="margin-top:var(--s-5)">Мектеп профилін баптау</h3><p class="muted">Атауы, логотипі, пәндері, сыныптары, мұғалімдері енгізіледі.</p></div>
+      <div class="card"><div class="num">2</div><h3 style="margin-top:var(--s-5)">Жылдық жоспарды жүктеу</h3><p class="muted">Олимпиада, байқау және жобалар күнтізбесі бір рет құрылады.</p></div>
+      <div class="card"><div class="num red">3</div><h3 style="margin-top:var(--s-5)">Қолдануды бастау</h3><p class="muted">Тіркелу, балл, сертификат және есеп бірден жұмыс істейді.</p></div>
     </div>
   </div>
 </section>
@@ -251,7 +219,7 @@
     </div>
     <figure style="margin:0;text-align:center">
       <div class="qr" id="site-qr" role="img" aria-label="Сайтқа апаратын QR код"></div>
-      <figcaption class="muted" style="margin-top:8px;font-size:.82rem;color:#aab6d3">Телефонмен сканерлеңіз</figcaption>
+      <figcaption class="mono" style="margin-top:8px;color:#a9bcc1">Телефонмен сканерлеңіз</figcaption>
     </figure>
   </div>
 </section>
@@ -259,7 +227,8 @@
 
 <footer class="foot">
   <div class="container">
-    <span>© 2026 «Шамшырақ» · Педагогикалық идеялар фестивалі</span>
+    <b>Шамшырақ</b>
+    <span>© 2026 · Педагогикалық идеялар фестивалі · №175 «Жаңа ғасыр» гимназиясы</span>
     <span><a href="admin.html" style="color:inherit">Әкімшіге кіру</a></span>
   </div>
 </footer>
@@ -269,16 +238,24 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/util.js"></script>
 <script src="assets/js/site.js"></script>
+<script type="module" src="assets/js/3d/hero.js"></script>
 <script>
 {
   document.getElementById('site-qr').innerHTML = SH.qrSVG(SH.baseURL());
-  const sb = SH.db(), set = (k, v) => document.querySelector(`[data-k="${k}"]`).textContent = v;
-  if (sb) sb.rpc('public_stats').then(({ data: d }) => {
-    if (!d) return;
-    set('ev', d.events); set('part', d.participants); set('win', d.winners);
-    const top = (d.by_subject || []).slice(0, 4), mx = Math.max(1, ...top.map(x => x.n));
-    document.getElementById('mini-bars').innerHTML = top.map(x => `<div class="bar"><span>${SH.esc(x.subject)}</span><div class="track"><div class="fill" style="width:${x.n / mx * 100}%"></div></div><b>${x.n}</b></div>`).join('');
-  });
+  const sb = SH.db(), set = (k, v) => document.querySelectorAll(`[data-k="${k}"]`).forEach(e => e.textContent = v);
+  if (sb) {
+    sb.rpc('public_stats').then(({ data: d }) => {
+      if (!d) return;
+      set('ev', d.events); set('part', d.participants); set('win', d.winners); set('open', d.open); set('first', d.first); set('parts', d.participations);
+      const top = (d.by_subject || []).slice(0, 5), mx = Math.max(1, ...top.map(x => x.n));
+      document.getElementById('mini-bars').innerHTML = top.map(x => `<div class="bar"><span>${SH.esc(x.subject)}</span><div class="track"><div class="fill" style="width:${x.n / mx * 100}%"></div></div><b>${x.n}</b></div>`).join('');
+    });
+    sb.from('events').select('title,event_date').eq('status', 'reg').order('event_date').limit(8).then(({ data }) => {
+      if (!data || !data.length) return;
+      const items = data.map(e => `<span>${SH.esc(e.title)} — ${SH.fmtDate(e.event_date).full}</span>`).join('');
+      document.getElementById('ticker').innerHTML = items + items;
+    });
+  }
 }
 </script>
 </body>

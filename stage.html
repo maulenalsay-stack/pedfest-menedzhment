@@ -4,132 +4,166 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Сахна режимі — Шамшырақ</title>
-<meta name="theme-color" content="#060d1f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060d1f'/%3E%3Cpath d='M26 54l3-30h6l3 30z' fill='%23fbf7ef'/%3E%3Ccircle cx='32' cy='18' r='7' fill='%23f5a524'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@1,500&family=Montserrat:wght@600;700;800;900&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<meta name="theme-color" content="#0a1f26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%2317191c'/%3E%3Cpath d='M15 33l2.2-19h5.6L25 33z' fill='%23f1ebdf'/%3E%3Cpath d='M16.3 21.5h7.4l.5 4.5h-8.4z' fill='%23e2432a'/%3E%3Crect x='16' y='8' width='8' height='6' fill='%23ffd27a'/%3E%3Cpath d='M15 8l5-4 5 4z' fill='%23e2432a'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/geologica-cyrillic-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/js/3d/stage.js">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
-  html,body{height:100%;overflow:hidden;background:var(--night-950);color:#fff}
+  html,body{height:100%;overflow:hidden;background:#0a1f26;color:#f1ebdf}
+  .sky{position:fixed;inset:0;background:linear-gradient(180deg,#0a1f26 0%,#12323d 38%,#2b5560 52%,#c9805a 66%,#1b3e48 70%,#0e2a33 100%)}
+  .sky .stars{position:absolute;inset:0 0 50% 0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent),radial-gradient(1px 1px at 32% 8%,#fff 50%,transparent),radial-gradient(1.4px 1.4px at 58% 22%,#fff 50%,transparent),radial-gradient(1px 1px at 78% 12%,#fff 50%,transparent),radial-gradient(1.2px 1.2px at 90% 30%,#fff 50%,transparent),radial-gradient(1px 1px at 44% 34%,#fff 50%,transparent),radial-gradient(1px 1px at 22% 40%,#fff 50%,transparent),radial-gradient(1px 1px at 68% 4%,#fff 50%,transparent);opacity:.6}
+  #stage-3d{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+  .scrim{position:fixed;inset:0;background:linear-gradient(90deg,rgb(10 31 38/.92) 0%,rgb(10 31 38/.7) 34%,transparent 58%);pointer-events:none}
+  .no-3d .sky{background:linear-gradient(180deg,#0c2530,#1a4351 50%,#c86f4f 80%,#16323b)}
   .deck{position:relative;height:100vh;width:100vw}
-  .slide{position:absolute;inset:0;display:grid;place-items:center;padding:6vh 7vw;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s;background:radial-gradient(1100px 700px at 80% 15%,rgb(245 165 36/.14),transparent 60%),radial-gradient(900px 600px at 0% 110%,rgb(40 66 127/.5),transparent 60%)}
+  .slide{position:absolute;inset:0;display:flex;align-items:center;padding:9vh 5vw 12vh;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
   .slide.on{opacity:1;visibility:visible}
-  .slide>div{width:min(1400px,100%)}
+  .slide>div{width:min(46vw,760px)}
   .slide .in{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
   .slide.on .in{opacity:1;transform:none}
-  .slide.on .in:nth-child(2){transition-delay:.12s}.slide.on .in:nth-child(3){transition-delay:.24s}.slide.on .in:nth-child(4){transition-delay:.36s}.slide.on .in:nth-child(5){transition-delay:.48s}
-  .big{font-family:var(--font-head);font-weight:900;font-size:clamp(3rem,8vw,8.5rem);line-height:.95;letter-spacing:-.04em;margin:0}
-  .h{font-family:var(--font-head);font-weight:800;font-size:clamp(2rem,4.2vw,4.4rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 4vh}
-  .sub{font-size:clamp(1.1rem,1.6vw,1.8rem);color:#c5cee6;max-width:52ch;line-height:1.45}
-  .glow{background:linear-gradient(180deg,#fff3d6,var(--amber-400) 55%,var(--amber-600));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .q{font-family:var(--font-serif);font-style:italic;font-size:clamp(1.8rem,3.6vw,3.8rem);line-height:1.25;max-width:26ch}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2vw}
-  .c{padding:3vh 2vw;border-radius:24px;background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.1)}
-  .c b{display:block;font-family:var(--font-head);font-size:clamp(1.1rem,1.5vw,1.6rem);margin-bottom:1vh}
-  .c span{color:#b9c4df;font-size:clamp(.95rem,1.1vw,1.2rem)}
-  .c .k{font-family:var(--font-head);font-weight:900;color:var(--amber-400);font-size:clamp(2rem,3vw,3.2rem);line-height:1;margin-bottom:1.5vh}
-  .hud{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;padding:14px 24px;font-size:.85rem;color:#8f9bb9;z-index:10}
-  .hud .prog{flex:1;height:3px;background:rgb(255 255 255/.1);border-radius:3px;overflow:hidden}
-  .hud .prog i{display:block;height:100%;background:var(--amber-400);transition:width .4s var(--ease)}
-  .timer{font-family:var(--font-head);font-weight:800;font-variant-numeric:tabular-nums;color:#fff;padding:6px 12px;border-radius:999px;background:rgb(255 255 255/.08);border:0;cursor:pointer}
-  .timer.warn{background:var(--amber-500);color:var(--night-950)}
-  .timer.over{background:var(--rose-600)}
-  .navbtn{background:rgb(255 255 255/.08);border:0;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem}
-  .flow{display:flex;flex-wrap:wrap;gap:1.2vw;align-items:center}
-  .flow span{padding:2vh 1.6vw;border-radius:18px;background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.12);font-family:var(--font-head);font-weight:800;font-size:clamp(1rem,1.6vw,1.7rem)}
-  .flow em{font-style:normal;color:var(--amber-400);font-size:1.8vw}
-  .qrbox{background:#fff;padding:18px;border-radius:24px;width:min(34vh,320px)}
-  .hint{position:fixed;top:16px;right:20px;font-size:.8rem;color:#6b7590;z-index:10}
+  .slide.on .in:nth-child(2){transition-delay:.15s}.slide.on .in:nth-child(3){transition-delay:.3s}.slide.on .in:nth-child(4){transition-delay:.45s}.slide.on .in:nth-child(5){transition-delay:.6s}
+  .no{font-family:var(--font-mono);font-size:clamp(.72rem,.9vw,.95rem);letter-spacing:.1em;text-transform:uppercase;color:#c9bfa9;display:flex;gap:14px;align-items:center;border-top:1px solid rgb(241 235 223/.4);padding-top:12px;margin-bottom:4vh}
+  .no b{color:var(--red);font-weight:500}
+  .big{font-family:var(--font-head);font-weight:900;font-size:clamp(3.4rem,9vw,10rem);line-height:.82;letter-spacing:-.07em;margin:0}
+  .h{font-family:var(--font-head);font-weight:900;font-size:clamp(2.2rem,4.4vw,5rem);line-height:.92;letter-spacing:-.055em;margin:0 0 5vh}
+  .r{color:var(--red)}
+  .sub{font-size:clamp(1.05rem,1.5vw,1.7rem);color:#d8d0bf;max-width:40ch;line-height:1.45}
+  .q{font-family:var(--font-serif);font-style:italic;font-weight:500;font-size:clamp(2rem,3.8vw,4.2rem);line-height:1.12;max-width:20ch;margin:0}
+  .q::before,.q::after{color:var(--red)}
+  .q::before{content:"«"}.q::after{content:"»"}
+  .list{list-style:none;margin:0;padding:0;border-top:1px solid rgb(241 235 223/.3)}
+  .list li{display:grid;grid-template-columns:3.2em 1fr;gap:1vw;padding:1.8vh 0;border-bottom:1px solid rgb(241 235 223/.18);align-items:baseline}
+  .list li i{font-style:normal;font-family:var(--font-mono);color:var(--red);font-size:clamp(.75rem,.9vw,1rem)}
+  .list li b{display:block;font-family:var(--font-head);font-weight:800;font-size:clamp(1.1rem,1.7vw,1.9rem);letter-spacing:-.02em;line-height:1.1}
+  .list li span{display:block;color:#bdb4a2;font-size:clamp(.9rem,1.1vw,1.2rem);margin-top:4px}
+  .flow{display:flex;flex-wrap:wrap;gap:.6vw;align-items:center;margin-bottom:4vh}
+  .flow span{font-family:var(--font-head);font-weight:800;font-size:clamp(1rem,1.6vw,1.8rem);padding:1.2vh 1.2vw;border:1px solid rgb(241 235 223/.5);border-radius:6px}
+  .flow span:last-child{background:var(--red);border-color:var(--red)}
+  .flow em{font-style:normal;color:var(--red);font-family:var(--font-mono)}
+  .demo{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .demo a{display:flex;gap:18px;align-items:center;font-family:var(--font-head);font-weight:800;font-size:clamp(1.1rem,1.8vw,2rem);color:#f1ebdf;text-decoration:none;padding:1.6vh 1.6vw;border:1px solid rgb(241 235 223/.5);border-radius:6px;box-shadow:6px 6px 0 var(--red);background:rgb(10 31 38/.6);transition:transform .2s,box-shadow .2s}
+  .demo a:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--red)}
+  .demo a i{font-style:normal;font-family:var(--font-mono);font-size:.7em;color:var(--red)}
+  .qrbox{background:#f1ebdf;padding:14px;border-radius:6px;width:min(24vh,220px);box-shadow:8px 8px 0 var(--red)}
+  .author{margin-top:6vh;display:flex;gap:16px;align-items:center;font-size:clamp(.95rem,1.2vw,1.3rem)}
+  .author .mono-c{flex:none;width:clamp(44px,4vw,64px);height:clamp(44px,4vw,64px);border-radius:50%;background:var(--red);display:grid;place-items:center;font-family:var(--font-head);font-weight:900;color:#fff}
+  .author span{color:#bdb4a2}
+  .hud{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;padding:16px 5vw;font-family:var(--font-mono);font-size:.8rem;color:#c9bfa9;z-index:10}
+  .hud .prog{flex:1;height:2px;background:rgb(241 235 223/.18);overflow:hidden}
+  .hud .prog i{display:block;height:100%;background:var(--red);transition:width .4s var(--ease)}
+  .timer{font-family:var(--font-mono);font-weight:500;font-variant-numeric:tabular-nums;color:#f1ebdf;padding:7px 12px;border-radius:4px;background:rgb(241 235 223/.1);border:1px solid rgb(241 235 223/.25);cursor:pointer}
+  .timer.warn{background:var(--brass,#d9a441);color:#17191c}
+  .timer.over{background:var(--red)}
+  .navbtn{background:none;border:1px solid rgb(241 235 223/.35);color:#f1ebdf;width:40px;height:40px;border-radius:4px;cursor:pointer;font-size:1.05rem}
+  .navbtn:hover{background:rgb(241 235 223/.1)}
+  .hint{position:fixed;top:18px;right:5vw;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.04em;color:#9fb0b2;z-index:10;margin:0}
+  .logo{position:fixed;top:16px;left:5vw;z-index:10;display:flex;gap:10px;align-items:center;font-family:var(--font-head);font-weight:800;color:#f1ebdf;text-decoration:none}
+  .logo svg{width:30px;height:30px}
+  @media (max-aspect-ratio:1/1){
+    .scrim{background:linear-gradient(0deg,rgb(10 31 38/.96) 0%,rgb(10 31 38/.82) 48%,transparent 72%)}
+    .slide{align-items:flex-end;padding:12vh 6vw 13vh}
+    .slide>div{width:100%}
+    .big{font-size:clamp(3rem,16vw,6rem)}
+    .hint{display:none}
+  }
 </style>
 </head>
 <body>
+<div class="sky" aria-hidden="true"><div class="stars"></div></div>
+<canvas id="stage-3d" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+<a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#f1ebdf"/><path d="M15 33l2.2-19h5.6L25 33z" fill="#17191c"/><path d="M16.3 21.5h7.4l.5 4.5h-8.4z" fill="#e2432a"/><rect x="16" y="8" width="8" height="6" fill="#d9a441"/><path d="M15 8l5-4 5 4z" fill="#e2432a"/></svg>Шамшырақ</a>
 <p class="hint">← → бос орын: слайд · T: таймер · F: толық экран · Esc: шығу</p>
 <main class="deck" id="deck" aria-live="polite">
 
   <section class="slide on" aria-label="1"><div>
-    <div class="eyebrow in">Педагогикалық идеялар фестивалі · Білім беру жүйесіндегі менеджмент</div>
-    <h1 class="big in" style="margin:3vh 0"><span class="glow">Шамшырақ</span></h1>
-    <p class="sub in">Гимназияның ғылыми-әдістемелік жұмысын бір терезеден басқаратын цифрлық платформа</p>
-    <p class="in" style="margin-top:6vh;font-size:clamp(1rem,1.3vw,1.4rem)"><b>Эркинова Шахноза Нодирқызы</b><br><span style="color:#aab6d3">Директордың ғылыми ісі жөніндегі орынбасары · №175 «Жаңа ғасыр» гимназиясы</span></p>
+    <div class="no in"><b>01</b> Педагогикалық идеялар фестивалі · Менеджмент</div>
+    <h1 class="big in">Шамшы<span class="r">рақ</span></h1>
+    <p class="sub in" style="margin-top:4vh">Гимназияның ғылыми-әдістемелік жұмысын бір терезеден басқаратын цифрлық платформа</p>
+    <div class="author in"><span class="mono-c">ЭШ</span><div><b>Эркинова Шахноза Нодирқызы</b><br><span>Директордың ғылыми ісі жөніндегі орынбасары · №175 «Жаңа ғасыр» гимназиясы</span></div></div>
   </div></section>
 
   <section class="slide" aria-label="2"><div>
-    <p class="q in">«Олимпиадаға бір күн қалды. Тізім — бір мұғалімнің Excel-інде, нәтиже — WhatsApp-та, хаттама — қағазда…»</p>
-    <p class="sub in" style="margin-top:5vh">Бұл — көптеген мектептегі ғылыми істер жөніндегі орынбасардың күнделікті жағдайы.</p>
+    <div class="no in"><b>02</b> Бір күн бұрын</div>
+    <p class="q in">Олимпиадаға бір күн қалды. Тізім — Excel-де, нәтиже — WhatsApp-та, хаттама — қағазда…</p>
+    <p class="sub in" style="margin-top:5vh">Көп мектептегі ғылыми істер жөніндегі орынбасардың күнделікті жағдайы.</p>
   </div></section>
 
   <section class="slide" aria-label="3"><div>
-    <h2 class="h in">Мәселе: жұмыс көп, бірақ ол бір жерде емес</h2>
-    <div class="cards in">
-      <div class="c"><div class="k">01</div><b>Ақпарат шашыраңқы</b><span>Кесте, чат, қағаз — әр іс-шара әр жерде.</span></div>
-      <div class="c"><div class="k">02</div><b>Уақыт қағазға кетеді</b><span>Хаттама, сертификат, есеп — қолмен, қайта-қайта.</span></div>
-      <div class="c"><div class="k">03</div><b>Оқушының жолы көрінбейді</b><span>Дарынды баланың 5–11 сыныптағы жолы бір бетте жоқ.</span></div>
-      <div class="c"><div class="k">04</div><b>Шешім болжаммен</b><span>Әлсіз аймақ пен қолдау керек мұғалім кеш байқалады.</span></div>
-    </div>
+    <div class="no in"><b>03</b> Мәселе</div>
+    <h2 class="h in">Жұмыс көп. Бірақ ол <span class="r">бір жерде емес.</span></h2>
+    <ul class="list in">
+      <li><i>01</i><div><b>Ақпарат шашыраңқы</b><span>Кесте, чат, қағаз — әр іс-шара әр жерде.</span></div></li>
+      <li><i>02</i><div><b>Уақыт қағазға кетеді</b><span>Хаттама, сертификат, есеп — қолмен, қайта-қайта.</span></div></li>
+      <li><i>03</i><div><b>Оқушының жолы көрінбейді</b><span>5–11 сыныптағы жолы бір бетте жоқ.</span></div></li>
+      <li><i>04</i><div><b>Шешім болжаммен</b><span>Әлсіз аймақ кеш байқалады.</span></div></li>
+    </ul>
   </div></section>
 
   <section class="slide" aria-label="4"><div>
-    <div class="eyebrow in">Идея</div>
-    <h2 class="big in" style="font-size:clamp(2.6rem,6vw,6.4rem);margin:3vh 0">Бір терезе.<br>Бір дерек.<br><span class="glow">Бір жүйе.</span></h2>
-    <p class="sub in">Олимпиада, байқау, ғылыми жоба, мұғалімдер байқауы — дайындықтан бастап есепке дейін бір платформада.</p>
+    <div class="no in"><b>04</b> Идея</div>
+    <h2 class="big in" style="font-size:clamp(2.8rem,6.6vw,7rem)">Бір терезе.<br>Бір дерек.<br><span class="r">Бір жүйе.</span></h2>
+    <p class="sub in" style="margin-top:5vh">Олимпиада, байқау, ғылыми жоба, мұғалімдер байқауы — дайындықтан есепке дейін бір платформада.</p>
   </div></section>
 
   <section class="slide" aria-label="5"><div>
-    <h2 class="h in">Басқару моделі: менеджменттің толық циклі</h2>
-    <div class="flow in"><span>Жоспарлау</span><em>→</em><span>Ұйымдастыру</span><em>→</em><span>Бақылау</span><em>→</em><span>Талдау</span><em>→</em><span class="glow" style="color:var(--amber-400)">Шешім</span></div>
-    <div class="cards in" style="margin-top:5vh">
-      <div class="c"><b>Жылдық күнтізбе</b><span>Барлық деңгей, жауапты мұғалім.</span></div>
-      <div class="c"><b>Онлайн тіркелу</b><span>Дайындық топтары, хабарландыру.</span></div>
-      <div class="c"><b>Автоматты рейтинг</b><span>Хаттама, QR-сертификат.</span></div>
-      <div class="c"><b>Аналитика</b><span>Пән × сынып жылу картасы.</span></div>
-    </div>
+    <div class="no in"><b>05</b> Басқару моделі</div>
+    <h2 class="h in">Менеджменттің толық циклі</h2>
+    <div class="flow in"><span>Жоспарлау</span><em>→</em><span>Ұйымдастыру</span><em>→</em><span>Бақылау</span><em>→</em><span>Талдау</span><em>→</em><span>Шешім</span></div>
+    <ul class="list in">
+      <li><i>→</i><div><b>Жылдық күнтізбе</b><span>Барлық деңгей, жауапты мұғалім.</span></div></li>
+      <li><i>→</i><div><b>Онлайн тіркелу · автоматты рейтинг</b><span>Хаттама және QR-сертификат.</span></div></li>
+      <li><i>→</i><div><b>Аналитика</b><span>Пән × сынып жылу картасы.</span></div></li>
+    </ul>
   </div></section>
 
   <section class="slide" aria-label="6"><div>
-    <h2 class="h in">Платформа: екі бөлік, бес рөл</h2>
-    <div class="cards in">
-      <div class="c"><b>Ашық портал</b><span>Күнтізбе · тіркелу · нәтиже · жетістіктер залы · мұғалімдерге · сертификатты тексеру</span></div>
-      <div class="c"><b>Басқару панелі</b><span>Дашборд · іс-шара конструкторы · балл және сертификат · оқушы траекториясы · есеп · хабарландыру</span></div>
-      <div class="c"><b>Рөлдер</b><span>Ғылыми істер жөніндегі орынбасар · жетекші мұғалім · қазы · оқушы · ата-ана</span></div>
-    </div>
+    <div class="no in"><b>06</b> Платформа</div>
+    <h2 class="h in">Екі бөлік. <span class="r">Бес рөл.</span></h2>
+    <ul class="list in">
+      <li><i>A</i><div><b>Ашық портал</b><span>Күнтізбе · тіркелу · нәтиже · жетістіктер залы · грамота · сертификатты тексеру</span></div></li>
+      <li><i>B</i><div><b>Басқару панелі</b><span>Дашборд · іс-шара конструкторы · балл · оқушы траекториясы · есеп</span></div></li>
+      <li><i>5</i><div><b>Рөлдер</b><span>Орынбасар · жетекші мұғалім · қазы · оқушы · ата-ана</span></div></li>
+    </ul>
   </div></section>
 
-  <section class="slide" aria-label="7"><div style="text-align:center">
-    <div class="eyebrow in">Тірі демо</div>
-    <h2 class="h in" style="margin-top:2vh">Көрейік</h2>
-    <div class="in" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
-      <a class="btn btn-primary" href="portal.html" target="_blank" rel="noopener" style="font-size:1.1rem;min-height:60px;padding:16px 30px">1 · Портал</a>
-      <a class="btn btn-ghost" href="admin.html#scores" target="_blank" rel="noopener" style="font-size:1.1rem;min-height:60px;padding:16px 30px">2 · Балл → сертификат</a>
-      <a class="btn btn-ghost" href="admin.html#dash" target="_blank" rel="noopener" style="font-size:1.1rem;min-height:60px;padding:16px 30px">3 · Дашборд</a>
+  <section class="slide" aria-label="7"><div>
+    <div class="no in"><b>07</b> Тірі демо</div>
+    <h2 class="h in">Көрейік.</h2>
+    <div class="demo in">
+      <a href="portal.html" target="_blank" rel="noopener"><i>01</i> Портал ↗</a>
+      <a href="admin.html#scores" target="_blank" rel="noopener"><i>02</i> Балл → сертификат ↗</a>
+      <a href="admin.html#dash" target="_blank" rel="noopener"><i>03</i> Дашборд ↗</a>
     </div>
   </div></section>
 
   <section class="slide" aria-label="8"><div>
-    <h2 class="h in">Кім не ұтады?</h2>
-    <div class="cards in">
-      <div class="c"><b>Басшылық</b><span>Толық әрі жедел көрініс, деректерге сүйенген шешім.</span></div>
-      <div class="c"><b>Мұғалім</b><span>Қағаз азаяды, оқушымен жұмысқа уақыт көбейеді.</span></div>
-      <div class="c"><b>Оқушы</b><span>Мүмкіндік бір жерде, жетістік портфолиосы.</span></div>
-      <div class="c"><b>Ата-ана</b><span>Ашық ақпарат, уақытылы хабарландыру.</span></div>
-    </div>
+    <div class="no in"><b>08</b> Нәтиже</div>
+    <h2 class="h in">Кім не <span class="r">ұтады?</span></h2>
+    <ul class="list in">
+      <li><i>01</i><div><b>Басшылық</b><span>Толық әрі жедел көрініс, деректерге сүйенген шешім.</span></div></li>
+      <li><i>02</i><div><b>Мұғалім</b><span>Қағаз азаяды, оқушыға уақыт көбейеді.</span></div></li>
+      <li><i>03</i><div><b>Оқушы</b><span>Мүмкіндік бір жерде, жетістік портфолиосы.</span></div></li>
+      <li><i>04</i><div><b>Ата-ана</b><span>Ашық ақпарат, уақытылы хабарландыру.</span></div></li>
+    </ul>
   </div></section>
 
   <section class="slide" aria-label="9"><div>
-    <h2 class="h in">Таратуға лайықты: кез келген мектепке — үш қадам</h2>
-    <div class="cards in">
-      <div class="c"><div class="k">1</div><b>Профильді баптау</b><span>Атауы, пәндер, сыныптар, мұғалімдер.</span></div>
-      <div class="c"><div class="k">2</div><b>Жылдық жоспар</b><span>Олимпиада мен байқаулар күнтізбесі.</span></div>
-      <div class="c"><div class="k">3</div><b>Қолдану</b><span>Тіркелу, балл, сертификат, есеп — бірден.</span></div>
-    </div>
+    <div class="no in"><b>09</b> Тарату</div>
+    <h2 class="h in">Кез келген мектепке — <span class="r">үш қадам.</span></h2>
+    <ul class="list in">
+      <li><i>1</i><div><b>Профильді баптау</b><span>Атауы, пәндер, сыныптар, мұғалімдер.</span></div></li>
+      <li><i>2</i><div><b>Жылдық жоспар</b><span>Олимпиада мен байқаулар күнтізбесі.</span></div></li>
+      <li><i>3</i><div><b>Қолдану</b><span>Тіркелу, балл, сертификат, есеп — бірден.</span></div></li>
+    </ul>
   </div></section>
 
-  <section class="slide" aria-label="10"><div style="display:grid;grid-template-columns:1fr auto;gap:5vw;align-items:center">
-    <div>
-      <h2 class="big in" style="font-size:clamp(2.4rem,5vw,5.4rem)">Шамшырақ —<br><span class="glow">жол көрсететін жарық</span></h2>
-      <p class="sub in" style="margin-top:4vh">Дарынды оқушыға — бағыт, мұғалімге — уақыт, басшыға — анық карта.</p>
-      <p class="in" style="margin-top:4vh;font-size:clamp(1.1rem,1.5vw,1.6rem)"><b>Рақмет! Сұрақтарыңызды QR арқылы қалдырыңыз.</b></p>
-    </div>
-    <div class="qrbox in" id="qr" role="img" aria-label="Сайтқа апаратын QR код"></div>
+  <section class="slide" aria-label="10"><div>
+    <div class="no in"><b>10</b> Қорытынды</div>
+    <h2 class="big in" style="font-size:clamp(2.6rem,5.6vw,6rem)">Жол көрсететін <span class="r">жарық.</span></h2>
+    <p class="sub in" style="margin-top:4vh">Дарынды оқушыға — бағыт, мұғалімге — уақыт, басшыға — анық карта.</p>
+    <div class="in" style="margin-top:4vh;display:flex;gap:28px;align-items:center;flex-wrap:wrap"><div class="qrbox" id="qr" role="img" aria-label="Сайтқа апаратын QR код"></div><b style="font-size:clamp(1.1rem,1.6vw,1.7rem);max-width:16ch">Рақмет! Сайтқа QR арқылы өтіңіз.</b></div>
   </div></section>
 </main>
 
@@ -143,6 +177,7 @@
 
 <script src="assets/vendor/qrcode.js"></script>
 <script src="assets/js/util.js"></script>
+<script type="module" src="assets/js/3d/stage.js"></script>
 <script>
   const slides = [...document.querySelectorAll('.slide')]; let i = 0;
   const m = location.hash.match(/^#(\d+)$/); if (m) i = Math.min(slides.length - 1, Math.max(0, m[1] - 1));
@@ -153,6 +188,7 @@
     document.getElementById('bar').style.width = ((i + 1) / slides.length * 100) + '%';
     history.replaceState(null, '', '#' + (i + 1));
     if (!started && i > 0) toggleTimer();
+    window.Stage3D?.go(i);
   }
   let left = 420, started = false, h = null;
   const tEl = document.getElementById('timer');
@@ -173,6 +209,7 @@
   addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
   document.getElementById('qr').innerHTML = SH.qrSVG(SH.baseURL());
   show(i); render();
+  addEventListener('stage3d-ready', () => window.Stage3D.go(i));
 </script>
 </body>
 </html>

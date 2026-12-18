@@ -38,3 +38,18 @@
 Оқушы `portal.html#gramota` бетінде тегі мен атын жазады — мектепішілік кезеңдегі жүлделі орындарының грамотасы бірден шығады (басып шығару / PDF).
 Базаға `supabase/gramota.sql` файлын (schema.sql-ден кейін) SQL Editor-да бір рет орындаңыз: `find_certificates`, `certificate` функциялары.
 Грамота үлгісі: `assets/js/gramota.js`, `assets/css/gramota.css` (директор, орынбасар аттары gramota.js ішінде).
+
+## 3D сахналар
+
+3D модельдер (маяк, теңіз, кубок, медаль, тұғыр, т.б.) Three.js-пен кодта процедуралық түрде құрастырылған — сыртқы модель файлдары жоқ.
+
+- Бастапқы код: `src3d/` (`world.js` — ортақ модельдер, `hero.js` — басты бет, `portal.js` — портал, `stage.js` — презентация).
+- Жинақталған файлдар: `assets/js/3d/` (esbuild, ESM).
+- Қайта жинау:
+  ```
+  npm i three@0.170.0 esbuild
+  npx esbuild src3d/hero.js src3d/portal.js src3d/stage.js --bundle --splitting --format=esm --minify --outdir=assets/js/3d --chunk-names=world-[hash]
+  ```
+- WebGL жоқ немесе «азайтылған қозғалыс» қосулы болса, бет 3D-сіз де толық жұмыс істейді.
+- Қаріптер (Geologica, Onest, IBM Plex Mono, Cormorant Garamond — SIL OFL) `assets/fonts/` ішінде өзімізде сақталады.
+- Three.js — MIT лицензиясы (© 2010–2024 three.js authors).
